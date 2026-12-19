@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Littérature – La Chanson des gueux</title><!-- obligatoire : titre de l'article -->
+      </titleStmt>
+      <publicationStmt>
+        <idno>1876_63</idno><!-- obligatoire : identifiant du document -->
+      </publicationStmt>
+      <sourceDesc>
+        <bibl>
+          <author>Jules Barbey d'Aurevilly</author><!-- obligatoire -->
+          <title level="a">Littérature – La Chanson des gueux</title><!-- obligatoire : titre de l'article -->
+          <title level="j">Le Constitutionnel</title><!-- obligatoire : périodique -->
+          <date when="1876-09-19"/><!-- obligatoire : date au format aaaa-mm-jj -->
+          <biblScope unit="page">1</biblScope>
+          <pubPlace>Paris</pubPlace>
+          <distributor>RetroNews</distributor>
+        </bibl>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <classDecl>
+        <taxonomy><!-- les six catégories, à recopier telles quelles -->
+          <category xml:id="appreciation"><catDesc>Appréciation</catDesc></category>
+          <category xml:id="depreciation"><catDesc>Dépréciation</catDesc></category>
+          <category xml:id="accord"><catDesc>Accord</catDesc></category>
+          <category xml:id="desaccord"><catDesc>Désaccord</catDesc></category>
+          <category xml:id="accusation"><catDesc>Accusation</catDesc></category>
+          <category xml:id="defense"><catDesc>Défense</catDesc></category>
+        </taxonomy>
+      </classDecl>
+    </encodingDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div>
+        <p>
+          <!-- ana : une valeur par annotation, répétée autant de fois que nécessaire
+               (ici 3 appréciations et 2 accords) ; cert : le score -->
+          <s ana="#appreciation #appreciation #appreciation #accord #accord" cert="1">Il a, lui, ce que n'avait pas le sec et retors <persName>Courier</persName> : il a le feu, la verve, les entrailles.</s>
+          <s ana="#depreciation" cert="0.8">Franchement, c'est trop !</s>
+          <s>Le poète de la <title>Chanson des Gueux</title> n'est pas un bohème né à <placeName>Paris</placeName>.</s>
+        </p>
+      </div>
+    </body>
+  </text>
+</TEI>

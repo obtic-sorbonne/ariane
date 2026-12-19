@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Modèle d'encodage d'un article du corpus Richepin (proposition) -->
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="R1876_063" xml:lang="fr">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Littérature – La Chanson des gueux</title>
+        <author ref="#barbey">Jules Barbey d'Aurevilly</author>
+        <respStmt>
+          <resp>Transcription et encodage</resp>
+          <persName xml:id="XX">[Nom de l'éditeur]</persName>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <publisher>ObTIC – Sorbonne Université</publisher>
+        <idno type="local">1876_63</idno>
+        <availability>
+          <licence target="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</licence>
+        </availability>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl type="article">
+          <author ref="#barbey">Jules Barbey d'Aurevilly</author>
+          <title level="a">Littérature – La Chanson des gueux</title>
+          <title level="j">Le Constitutionnel</title>
+          <pubPlace>Paris</pubPlace>
+          <date when="1876-09-19">19 septembre 1876</date>
+          <biblScope unit="page">1</biblScope>
+          <distributor>RetroNews</distributor>
+          <ref target="https://www.retronews.fr/…">[URL de la source]</ref>
+        </bibl>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <classDecl>
+        <taxonomy xml:id="jugements">
+          <category xml:id="evaluation"><catDesc>Évaluation</catDesc>
+            <category xml:id="appreciation"><catDesc>Appréciation</catDesc></category>
+            <category xml:id="depreciation"><catDesc>Dépréciation</catDesc></category>
+          </category>
+          <category xml:id="positionnement"><catDesc>Positionnement</catDesc>
+            <category xml:id="accord"><catDesc>Accord</catDesc></category>
+            <category xml:id="desaccord"><catDesc>Désaccord</catDesc></category>
+          </category>
+          <category xml:id="argumentation"><catDesc>Argumentation</catDesc>
+            <category xml:id="accusation"><catDesc>Accusation</catDesc></category>
+            <category xml:id="defense"><catDesc>Défense</catDesc></category>
+          </category>
+        </taxonomy>
+      </classDecl>
+    </encodingDesc>
+    <profileDesc>
+      <langUsage><language ident="fr">français</language></langUsage>
+    </profileDesc>
+    <revisionDesc>
+      <change when="2023-04-25" who="#XX">Création du fichier</change>
+    </revisionDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div type="article">
+        <head>Littérature – <title level="m">La Chanson des gueux</title></head>
+        <div n="I" type="section">
+          <p>L'auteur de la <title level="m" ref="#chanson_gueux">Chanson des Gueux</title> a été jugé et condamné
+            pour ce livre de poésies. […]</p>
+          <p><seg ana="#appreciation" cert="high" resp="#XX">Il a, lui, ce que n'avait pas le sec et retors
+            <persName ref="#courier">Courier</persName> […] : il a le feu, la verve, les entrailles</seg>. […]</p>
+        </div>
+        <div n="III" type="section">
+          <p>Lisez surtout la pièce : <title level="a">Vieille Statue</title> :</p>
+          <quote source="#chanson_gueux">
+            <lg>
+              <l>O Pan, gardien sacré de cette grotte obscure</l>
+              <l>Toi qui ris d'un air bon dans ta barbe de pierre !</l>
+            </lg>
+          </quote>
+        </div>
+      </div>
+    </body>
+  </text>
+</TEI>
