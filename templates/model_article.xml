@@ -1,80 +1,60 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Modèle d'encodage d'un article du corpus Richepin (proposition) -->
-<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="R1876_063" xml:lang="fr">
+<!-- Modèle d'encodage d'un document lisible par Ariane.
+     Remplacer les textes entre crochets. Seuls le titre et la date sont vivement recommandés ;
+     une métadonnée absente s'affiche avec un tiret. -->
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="fr">
   <teiHeader>
     <fileDesc>
       <titleStmt>
-        <title>Littérature – La Chanson des gueux</title>
-        <author ref="#barbey">Jules Barbey d'Aurevilly</author>
-        <respStmt>
-          <resp>Transcription et encodage</resp>
-          <persName xml:id="XX">[Nom de l'éditeur]</persName>
+        <title>[Titre du document]</title>
+        <!-- Seulement si des annotations sont automatiques : elles portent alors resp="#auto" -->
+        <respStmt xml:id="auto">
+          <resp>Annotation automatique</resp>
+          <name>[Nom du modèle ou de l'outil]</name>
         </respStmt>
       </titleStmt>
       <publicationStmt>
-        <publisher>ObTIC – Sorbonne Université</publisher>
-        <idno type="local">1876_63</idno>
+        <publisher>[Éditeur du corpus]</publisher>
         <availability>
           <licence target="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</licence>
         </availability>
       </publicationStmt>
       <sourceDesc>
-        <bibl type="article">
-          <author ref="#barbey">Jules Barbey d'Aurevilly</author>
-          <title level="a">Littérature – La Chanson des gueux</title>
-          <title level="j">Le Constitutionnel</title>
-          <pubPlace>Paris</pubPlace>
-          <date when="1876-09-19">19 septembre 1876</date>
+        <!-- Métadonnées lues par Ariane -->
+        <bibl>
+          <author>[Prénom Nom]</author>
+          <title level="a">[Titre du document]</title>
+          <title level="j">[Titre de la publication]</title>
+          <pubPlace>[Lieu de publication]</pubPlace>
+          <date when="1900-01-31">31 janvier 1900</date><!-- aaaa-mm-jj, aaaa-mm ou aaaa -->
           <biblScope unit="page">1</biblScope>
-          <distributor>RetroNews</distributor>
-          <ref target="https://www.retronews.fr/…">[URL de la source]</ref>
+          <distributor>[Source, par exemple une bibliothèque numérique]</distributor>
         </bibl>
       </sourceDesc>
     </fileDesc>
     <encodingDesc>
       <classDecl>
-        <taxonomy xml:id="jugements">
-          <category xml:id="evaluation"><catDesc>Évaluation</catDesc>
-            <category xml:id="appreciation"><catDesc>Appréciation</catDesc></category>
-            <category xml:id="depreciation"><catDesc>Dépréciation</catDesc></category>
-          </category>
-          <category xml:id="positionnement"><catDesc>Positionnement</catDesc>
-            <category xml:id="accord"><catDesc>Accord</catDesc></category>
-            <category xml:id="desaccord"><catDesc>Désaccord</catDesc></category>
-          </category>
-          <category xml:id="argumentation"><catDesc>Argumentation</catDesc>
-            <category xml:id="accusation"><catDesc>Accusation</catDesc></category>
-            <category xml:id="defense"><catDesc>Défense</catDesc></category>
-          </category>
+        <!-- Catégories d'annotation : xml:id est le code repris dans ana, catDesc est le nom affiché -->
+        <taxonomy>
+          <category xml:id="categorie1"><catDesc>Première catégorie</catDesc></category>
+          <category xml:id="categorie2"><catDesc>Deuxième catégorie</catDesc></category>
         </taxonomy>
       </classDecl>
     </encodingDesc>
-    <profileDesc>
-      <langUsage><language ident="fr">français</language></langUsage>
-    </profileDesc>
-    <revisionDesc>
-      <change when="2023-04-25" who="#XX">Création du fichier</change>
-    </revisionDesc>
   </teiHeader>
   <text>
     <body>
-      <div type="article">
-        <head>Littérature – <title level="m">La Chanson des gueux</title></head>
-        <div n="I" type="section">
-          <p>L'auteur de la <title level="m" ref="#chanson_gueux">Chanson des Gueux</title> a été jugé et condamné
-            pour ce livre de poésies. […]</p>
-          <p><seg ana="#appreciation" cert="high" resp="#XX">Il a, lui, ce que n'avait pas le sec et retors
-            <persName ref="#courier">Courier</persName> […] : il a le feu, la verve, les entrailles</seg>. […]</p>
-        </div>
-        <div n="III" type="section">
-          <p>Lisez surtout la pièce : <title level="a">Vieille Statue</title> :</p>
-          <quote source="#chanson_gueux">
-            <lg>
-              <l>O Pan, gardien sacré de cette grotte obscure</l>
-              <l>Toi qui ris d'un air bon dans ta barbe de pierre !</l>
-            </lg>
-          </quote>
-        </div>
+      <div>
+        <!-- Entités : persName, placeName et title alimentent l'Index et la vue Entités -->
+        <p>Un paragraphe qui cite <persName>[une personne]</persName>, <placeName>[un lieu]</placeName> et <title>[une œuvre]</title>.</p>
+        <!-- Annotations : ana renvoie à une ou plusieurs catégories -->
+        <p><seg ana="#categorie1">Un passage annoté à la main.</seg> <seg ana="#categorie1 #categorie2">Un passage qui relève de deux catégories.</seg> <seg ana="#categorie2" resp="#auto">Un passage annoté automatiquement.</seg></p>
+        <quote>
+          <lg>
+            <l>Un premier vers cité,</l>
+            <l>un second vers cité.</l>
+          </lg>
+        </quote>
       </div>
     </body>
   </text>
