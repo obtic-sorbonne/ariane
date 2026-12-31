@@ -351,6 +351,8 @@ main{min-height:calc(100vh - 240px)}
 .tcell .occ{flex:0 0 auto}
 #t-corpus td.occ{text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
 #t-corpus th.occ-h{white-space:nowrap}
+/* Colonne « Annotations » : pastilles avec le nombre de passages */
+.ann-n{min-width:26px;padding:1px 6px;border-radius:3px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}
 /* Jauge de pertinence */
 #t-corpus td.pert{vertical-align:middle}
 .pg{display:inline-flex;align-items:flex-end;gap:2px;height:14px;vertical-align:middle}

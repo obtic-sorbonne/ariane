@@ -99,7 +99,7 @@ var PAGE=`<header class="top">
             <th data-label="critique"><input type="search" data-col="1" placeholder="Critique" aria-label="Filtrer par critique"></th>
             <th data-label="titre"><input type="search" data-col="2" placeholder="Titre" aria-label="Filtrer par titre"></th>
             <th data-label="périodique"><input type="search" data-col="3" placeholder="Périodique" aria-label="Filtrer par périodique"></th>
-            <th data-label="annotations"><input type="search" data-col="4" placeholder="Annotations" aria-label="Filtrer par annotation"></th>
+            <th data-label="annotations" data-desc><input type="search" data-col="4" placeholder="Annotations" aria-label="Filtrer par annotation"></th>
             <th data-desc class="occ-h pert-h" title="Pertinence (MiniSearch) : 5 barres = article le plus pertinent de la recherche ; valeur exacte au survol">Pert.</th>
             <th data-desc class="occ-h" title="Nombre d'occurrences des formes retrouvées par la recherche (variantes, débuts de mots, fautes tolérées)">Occ.</th>
             <th data-nosort><button type="button" class="btn star-btn" id="mc-addall" aria-pressed="false" title="Afficher seulement les articles de ma sélection" aria-label="Afficher seulement les articles de ma sélection" style="min-height:32px;padding:0 9px;font-weight:400">☆</button></th>
@@ -410,7 +410,17 @@ function startApp(){
     return html+'</div></div>';
   }
   $('fblocks-meta').innerHTML=fblockD(lb('author'),'author',uniq('author'),true)+fblockD(lb('venue'),'journal',uniq('journal'),true)+fblockD(lb('place'),'place',DATA.some(function(d){return d.place})?uniq('place'):[],true);
-  $('f-ann').innerHTML=VALS.map(function(c){return '<label class="fi"><input type="checkbox" data-k="ann" value="'+c[0]+'"><span class="fn"><span class="chip a-'+c[0]+'">'+c[1]+'</span></span><span class="fc">[0]</span></label>'}).join('');
+  // Annotations par article : nombre de passages de chaque catégorie ; ANND : nombre d'articles par catégorie
+  var ANND={};
+  function annCounts(d){if(!d._an){var m={};(d.annotations||[]).forEach(function(an){(an.ana||'').split(/\s+/).forEach(function(x){x=x.replace(/^#/,'');if(x)m[x]=(m[x]||0)+1})});d._an=m}return d._an}
+  DATA.forEach(function(d){Object.keys(annCounts(d)).forEach(function(c){ANND[c]=(ANND[c]||0)+1})});
+  // Cellule « Annotations » : une pastille par catégorie, avec le nombre de passages ; le nom s'affiche au survol
+  function annCell(d){
+    var m=annCounts(d),L=VALS.filter(function(v){return m[v[0]]}),n=0;L.forEach(function(v){n+=m[v[0]]});
+    var t=L.map(function(v){return v[1]+' : '+m[v[0]]}).join(', ');
+    return '<td data-sort="'+('00000'+n).slice(-6)+'" data-search="'+esc(L.map(function(v){return v[1]}).join(' '))+'" title="'+esc(t)+'">'+L.map(function(v){return '<span class="chip ann-n a-'+v[0]+'" aria-label="'+esc(v[1]+' : '+m[v[0]])+'">'+m[v[0]]+'</span>'}).join(' ')+'</td>';
+  }
+  $('f-ann').innerHTML=VALS.map(function(c){return '<label class="fi"><input type="checkbox" data-k="ann" value="'+c[0]+'"><span class="fn"><span class="chip a-'+c[0]+'">'+c[1]+'</span></span><span class="fc">['+(ANND[c[0]]||0)+']</span></label>'}).join('');
   function agg(field){var m={};DATA.forEach(function(d){(d[field]||[]).forEach(function(p){var e=m[p.key]=m[p.key]||{key:p.key,label:p.label,arts:0,occ:0};e.arts++;e.occ+=p.count})});return Object.keys(m).map(function(k){return m[k]}).sort(function(a,b){return fold(a.label).localeCompare(fold(b.label),'fr')})}
   var ENT={pers:agg('persons'),lieux:agg('places'),oeuvres:agg('works')};
   var ENTF={pers:'persons',lieux:'places',oeuvres:'works'};
@@ -542,7 +552,7 @@ function startApp(){
     if(q){var hit=C.R?C.R.score[d.id]!=null:n>0;if(!hit&&!inMeta(d,q))ok=false}
     ['author','journal','place'].forEach(function(k){if(sel[k]&&sel[k].indexOf(d[k]||'Non renseigné')<0)ok=false});
     ['pers','lieux','oeuvres'].forEach(function(k){if(sel[k]&&!(d[ENTF[k]]||[]).some(function(p){return sel[k].indexOf(p.key)>-1}))ok=false});
-    if(sel.ann)ok=false; // aucune annotation encodée pour l'instant
+    if(sel.ann&&!sel.ann.some(function(c){return annCounts(d)[c]}))ok=false;
     if(MC.restrict&&MC.sets[MC.active].indexOf(d.id)<0)ok=false;
     if(ok&&tr)ok=C.colv.every(function(v){var c=tr.cells[v[0]];return fold(c.dataset.search||c.textContent).indexOf(v[1])>-1});
     return ok;
@@ -577,7 +587,7 @@ function startApp(){
     $('res-count').textContent=(MC.restrict?shown+' article'+(shown>1?'s':'')+' dans votre sélection ('+MC.sets[MC.active].length+' au total)':shown+' article'+(shown>1?'s':'')+' sur '+DATA.length)+(nd?' — '+nd+' sans date lisible (masqué'+(nd>1?'s':'')+' dès que la période est restreinte)':'');
   };
   $('rows-corpus').innerHTML=DATA.map(function(d){
-    return '<tr class="art" id="row-'+esc(d.id)+'"><td data-sort="'+esc(d.date)+'" title="'+esc(fdate(d.date))+'">'+ndate(d.date)+'</td><td><a href="#index-critiques" class="ix-jump" data-tb="ix-crit" data-v="'+esc(d.author||'')+'" title="Voir dans l’index : '+esc(lb('author',1,1))+'">'+esc(d.author||'—')+'</a></td><td><div class="tcell"><a class="tl" href="#lecture-'+esc(d.id)+'" title="'+esc(d.title||'[Sans titre]')+'">'+esc(d.title||'[Sans titre]')+'</a></div></td><td><a href="#index-periodiques" class="ix-jump" data-tb="ix-per" data-v="'+esc(d.journal||'')+'" title="Voir dans l’index : '+esc(lb('venue',1,1))+'">'+esc(d.journal||'—')+'</a></td><td data-sort="" data-search=""></td><td class="occ pert" data-sort="0"></td><td class="occ" data-sort="0"></td><td class="cst"><button type="button" class="btn star" data-id="'+esc(d.id)+'" aria-pressed="false" aria-label="Ajouter à ma sélection" style="min-height:32px;padding:0 9px">☆</button></td></tr>';
+    return '<tr class="art" id="row-'+esc(d.id)+'"><td data-sort="'+esc(d.date)+'" title="'+esc(fdate(d.date))+'">'+ndate(d.date)+'</td><td><a href="#index-critiques" class="ix-jump" data-tb="ix-crit" data-v="'+esc(d.author||'')+'" title="Voir dans l’index : '+esc(lb('author',1,1))+'">'+esc(d.author||'—')+'</a></td><td><div class="tcell"><a class="tl" href="#lecture-'+esc(d.id)+'" title="'+esc(d.title||'[Sans titre]')+'">'+esc(d.title||'[Sans titre]')+'</a></div></td><td><a href="#index-periodiques" class="ix-jump" data-tb="ix-per" data-v="'+esc(d.journal||'')+'" title="Voir dans l’index : '+esc(lb('venue',1,1))+'">'+esc(d.journal||'—')+'</a></td>'+annCell(d)+'<td class="occ pert" data-sort="0"></td><td class="occ" data-sort="0"></td><td class="cst"><button type="button" class="btn star" data-id="'+esc(d.id)+'" aria-pressed="false" aria-label="Ajouter à ma sélection" style="min-height:32px;padding:0 9px">☆</button></td></tr>';
   }).join('');
   document.querySelectorAll('#t-corpus .colf input').forEach(function(i){i.addEventListener('input',applyFilters)});
   document.querySelector('.fpanel').addEventListener('change',function(e){if(e.target.dataset.k)applyFilters()});
@@ -887,7 +897,7 @@ function startApp(){
         th.setAttribute('aria-sort',asc?'ascending':'descending');th.querySelector('.arr').textContent=asc?'▲':'▼';
         var tb=t.tBodies[0],groups=[];
         [].forEach.call(tb.rows,function(r){if(r.classList.contains('kw')&&groups.length)groups[groups.length-1].push(r);else groups.push([r])});
-        function key(r){var c=r.cells[ci];return ((c.dataset&&c.dataset.sort)||c.textContent).trim()}
+        function key(r){var c=r.cells[ci];if(!c)return '';return ((c.dataset&&c.dataset.sort)||c.textContent).trim()}
         groups.sort(function(a,b){var r=key(a[0]).localeCompare(key(b[0]),'fr',{numeric:true,sensitivity:'base'});return asc?r:-r});
         groups.forEach(function(g){g.forEach(function(r){tb.appendChild(r)})});
       });
