@@ -44,6 +44,8 @@ input[type=search],input[type=text],select{height:36px;border:1px solid #8A8A8A;
 header.top{border-bottom:1px solid var(--line);background:var(--bg2);position:sticky;top:0;z-index:50}
 .topbar{display:flex;flex-wrap:wrap;align-items:center;gap:20px;padding-top:12px;padding-bottom:12px}
 .brand{font-weight:700;font-size:18px;text-decoration:none;color:var(--txt)}
+/* Logo de la barre du haut */
+.brand.logo{flex:0 0 auto}.brand.logo img{display:block}
 nav.main{flex:1 1 auto}
 nav.main>ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px;align-items:center}
 nav.main li{position:relative}
@@ -73,13 +75,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;padding:18px 32px}
 .hide-app .c-app,.hide-acc .c-acc,.hide-acd .c-acd{background:none;outline:none}
 .hide-app .c-app sup,.hide-acc .c-acc sup,.hide-acd .c-acd sup{display:none}
 /* Annotations : une couleur par valeur */
-/* Valorisation : vert ; dévalorisation : rouge */
-.a-valorisation{background:#C3E6B8}.a-devalorisation{background:#F6C9C0}
-.texte .seg sup.a-valorisation{background:#A6D896}.texte .seg sup.a-devalorisation{background:#EFA99C}
+/* Couleurs des catégories : générées au chargement (project.json, sinon palette) */
 .texte .seg sup{font-family:system-ui,sans-serif;font-size:11px;font-weight:600;margin-left:3px;color:#1F1F1F}
 .texte .seg sup.sl{padding:0 4px;border-radius:3px;white-space:nowrap}
 .texte .seg{-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.hide-valorisation .seg sup.a-valorisation,.hide-devalorisation .seg sup.a-devalorisation{display:none}
 /* Recherche dans l'article */
 .mc-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
 .mc-bar label{font-size:14px}
@@ -156,7 +155,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;padding:18px 32px}
 tr.hl td{background:#FFF1B8;transition:background 1.5s}
 .cg-wrap{overflow-x:auto;padding:6px 0 0}
 .cg{display:flex;align-items:flex-end;gap:2px;height:220px;border-bottom:1px solid #8A8A8A;min-width:100%}
-.cg .col{flex:1 1 0;min-width:10px;max-width:90px;display:flex;flex-direction:column-reverse;gap:2px;cursor:pointer;height:100%;justify-content:flex-start;padding:0 1px}
+.cg .col{flex:1 1 0;min-width:10px;max-width:90px;display:flex;flex-direction:column-reverse;gap:2px;height:100%;justify-content:flex-start;padding:0 1px}
 .cg .col:hover,.cg .col.on{background:var(--bg3)}
 .cg .sq{display:block;height:10px;min-height:3px;background:#1F4E79;border-radius:2px;flex:0 1 10px}
 .cg .sq:hover{background:#B07800}
@@ -187,9 +186,14 @@ details.tl-y summary{cursor:pointer;font-weight:600;font-size:16px;padding:6px 0
 @media (max-width:900px){.cl-groups{flex:1 1 100%;max-height:none}}
 .net-filters{display:flex;flex-direction:column;gap:6px;padding:10px 12px;margin:8px 0 10px;border:1px solid var(--line2);background:var(--bg2);font-size:14px}
 .vrange{display:flex;align-items:center;gap:10px}
-.vr-box{width:220px}
-.vrange .ts-labels{font-size:12px;margin:0;line-height:14px}
-.vrange .ts-track{margin:7px 0 5px}
+.vr-box{width:300px}
+/* Période des visualisations : années de part et d'autre du curseur, sur la même ligne */
+.vrange .vr-box{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
+.vrange .ts-labels{display:contents;font-size:12px}
+.vrange .ts-labels span{font-size:12px;color:var(--txt2);font-variant-numeric:tabular-nums}
+.vrange .ts-labels span:first-child{grid-column:1;grid-row:1}
+.vrange .ts-labels span:last-child{grid-column:3;grid-row:1}
+.vrange .ts-track{grid-column:2;grid-row:1;margin:0}
 .vctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;min-height:38px}
 .vst{display:flex;justify-content:flex-end;align-items:center;gap:10px;min-height:22px;font-size:13px}
 .vst .ph{font-size:13px}
@@ -209,6 +213,46 @@ details.tl-y summary{cursor:pointer;font-weight:600;font-size:16px;padding:6px 0
 #net .nd.dim,#net line.dim{opacity:.12}
 #net .nd.hi circle{stroke:#1F1F1F;stroke-width:2px}
 .ix-note{font-size:13px;margin-top:10px}
+/* Squelette commun : onglets, barre grise, contenu */
+.ixnav{margin-bottom:20px}
+.net-filters .alpha{margin:0}
+.net-filters{min-height:88px;justify-content:center}
+.net-filters + .tblw,.net-filters + .grid{margin-top:0}
+/* Accueil : tableau de bord, deux rangées de quatre blocs */
+.kgrp{display:flex;gap:10px;align-items:stretch;margin-top:12px}
+.kgrp:first-of-type{margin-top:22px}
+.krow{writing-mode:vertical-rl;transform:rotate(180deg);flex:0 0 26px;margin:0;display:flex;align-items:center;justify-content:center;background:var(--bg3);border:1px solid var(--line2);border-radius:8px;font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.kpis{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-width:0}
+.kpi{background:#fff;border:1px solid var(--line2);border-radius:10px;padding:10px 16px;min-width:0;min-height:88px;display:flex;flex-direction:column;justify-content:center}
+.kl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8A8A8A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kv{display:flex;align-items:baseline;gap:12px;min-width:0;margin-top:2px}
+.kn{flex:0 0 auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:28px;line-height:1.2;color:var(--acc);white-space:nowrap}
+.ks{flex:1 1 auto;min-width:0;font-size:13px;color:var(--txt2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Carte */
+.map{height:560px;border:1px solid var(--line2);background:#FAFAFA}
+/* Fond de carte neutre : tuiles OpenStreetMap passées en gris clair */
+#map .leaflet-tile-pane{filter:grayscale(1) brightness(1.06) contrast(.9)}
+/* Entités : classement en barres */
+.en-r{display:grid;grid-template-columns:minmax(0,260px) 1fr 52px;gap:12px;align-items:center;font-size:14px;padding:3px 0}
+.en-r a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}.en-r a:hover{text-decoration:underline}
+.en-r i{display:block;height:14px;background:#9FB3C8}
+.en-r b{font-weight:400;text-align:right;font-variant-numeric:tabular-nums;color:var(--txt2)}
+/* Catégories : liste déroulante à cocher, graphique */
+.dd{position:relative}
+.dd summary{list-style:none;cursor:pointer;height:32px;display:flex;align-items:center;gap:6px;padding:0 10px;border:1px solid #8A8A8A;background:#fff;font-size:13px}
+.dd summary::-webkit-details-marker{display:none}
+.dd summary::after{content:"▾";color:var(--muted)}
+.dd-p{position:absolute;z-index:20;top:calc(100% + 4px);left:0;width:280px;max-height:320px;overflow:auto;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.12);padding:8px 10px}
+.dd-p .fi i{display:inline-block;width:12px;height:12px;border-radius:2px}
+#jg-plot{height:420px}
+#jg-plot svg{width:100%;height:100%;display:block}
+.jg-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin:8px 0 0}
+.jg-leg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+/* Tableaux d'index : trois colonnes d'un tiers chacune ; le texte trop long est coupé avec « … » */
+section[id^="p-index-"] table{table-layout:fixed}
+section[id^="p-index-"] th,section[id^="p-index-"] td{width:33.333%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+section[id^="p-index-"] tr.ix-empty td{white-space:normal}
 .tblw .sortable tbody a{text-decoration:none}.tblw .sortable tbody a:hover{text-decoration:underline}
 
 /* Panneau de filtres (structure Risala, style du site) */
@@ -251,7 +295,7 @@ table.nokw tr.kw{display:none}
 .sortb{background:none;border:0;font:inherit;font-weight:700;cursor:pointer;padding:0;color:var(--txt);display:inline-flex;gap:4px;align-items:baseline;text-align:left}
 .sortb .arr{color:#555;font-size:12px}
 footer.bottom{margin-top:96px;border-top:1px solid var(--line);background:var(--bg2)}
-.botbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding-top:14px!important;padding-bottom:14px!important;font-size:14px;color:var(--txt2)}
+.botbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding-top:14px!important;padding-bottom:14px!important;font-size:12px;color:var(--txt2)}
 .logos{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
 .logos a{display:flex;align-items:center;justify-content:center;width:150px;height:64px;padding:6px 10px;background:#fff;border:1px solid var(--line2)}
 .logos a:hover{border-color:var(--acc)}
@@ -333,6 +377,9 @@ main{min-height:calc(100vh - 240px)}
 @media (max-width:640px){.home-title{white-space:normal}}
 @media (max-width:640px){.wrap{padding:0 16px}footer .wrap{padding:16px}h1{font-size:24px}}
 </style>
+<!-- Carte : Leaflet 1.9 (jsDelivr), fond OpenStreetMap passé en gris (sans clé d'API) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <!-- Recherche plein texte : MiniSearch 7 et stemmer français Snowball (jsDelivr) -->
 <script defer src="https://cdn.jsdelivr.net/npm/minisearch@7/dist/umd/index.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/snowball-stemmers@0.6.0/snowball-stemmers.min.js"></script>
@@ -342,15 +389,13 @@ main{min-height:calc(100vh - 240px)}
 <body>
 <header class="top">
   <div class="wrap topbar">
-    <a class="brand" href="#accueil">Ariane</a>
+    <a class="brand logo" href="#accueil" title="Accueil" aria-label="Accueil"><img src="img/logo-ariane.svg" width="168" height="21" alt="Accueil"></a>
     <nav class="main" aria-label="Navigation principale">
       <ul>
         <li><a href="#corpus" data-sec="corpus">Exploration</a></li>
         <li><a href="#visualisations" data-sec="viz">Visualisations</a></li>
-        <li><a href="#statistiques" data-sec="stats">Statistiques</a></li>
         <li><a href="#index-personnes" data-sec="index">Index</a></li>
-        <li><a href="#moncorpus" data-sec="moncorpus">Mon corpus</a></li>
-        <li><a href="#apropos" data-sec="apropos">Le projet</a></li>
+        <li><a href="#apropos" data-sec="apropos">À propos</a></li>
       </ul>
     </nav>
     <div class="lang" role="group" aria-label="Langue">
@@ -365,37 +410,28 @@ main{min-height:calc(100vh - 240px)}
 
 <!-- ACCUEIL -->
 <section class="page" id="p-accueil" data-sec="accueil" data-crumb="Accueil">
-  <div class="row" style="align-items:stretch">
-    <div class="home-left">
-      <h1 class="home-title">La réception critique de Jean Richepin, 1876–1977</h1>
-      <p style="margin:0;color:var(--txt2);max-width:660px">Cette plateforme édite les textes critiques consacrés à Jean Richepin entre 1876 et 1977. Encodés en XML-TEI et annotés, les textes peuvent être lus, interrogés et comparés selon les jugements qu'ils portent.</p>
-      <div class="home-stats" aria-label="Le corpus en chiffres">
-        <div class="box"><div class="n" id="st-art">–</div><div class="ph">articles édités</div></div>
-        <div class="box"><div class="n" id="st-crit">–</div><div class="ph">critiques</div></div>
-        <div class="box"><div class="n" id="st-per">–</div><div class="ph">périodiques</div></div>
-        <div class="box"><div class="n" id="st-ann">–</div><div class="ph">passages annotés</div></div>
-      </div>
-      <form class="home-search" onsubmit="location.hash='corpus';return false">
-        <label for="q0" class="sr">Rechercher dans le corpus</label>
-        <input id="q0" type="search" placeholder="Rechercher un mot, un critique, un périodique…" style="flex:1 1 320px;height:48px">
-        <button class="btn pri" style="min-height:48px">Rechercher</button>
-        <button type="button" class="btn-ai ai-open" style="min-height:48px" disabled aria-disabled="true" title="Fonction momentanément désactivée">⚙ Interroger avec l'IA</button>
-      </form>
-    </div>
-    <figure class="home-fig">
-      <img src="assets/img/richepin-portrait.jpg" alt="Jean Richepin à sa table de travail, devant une bibliothèque" style="width:100%;height:auto;display:block;border:1px solid var(--line2)">
-      <figcaption class="ph" style="margin:0;line-height:18px">Jean Richepin à sa table de travail. Source : <a href="https://upload.wikimedia.org/wikipedia/commons/6/6d/Jean_Richepin_Atelier.jpeg?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail_unscaled">Wikimedia Commons</a></figcaption>
-    </figure>
-  </div>
-
-  <div style="margin-top:36px">
-      <h2>Articles par année<span class="yr-range"></span></h2>
-      <div class="hist" id="hist-home" role="img" aria-label="Nombre d'articles par année"></div>
-      <div class="axis hist-axis"></div>
-      <p class="ph">Cliquer sur une barre affiche les articles de l'année.</p>
-    </div>
-  </div>
-
+  <h1 class="home-title" id="home-title"></h1>
+  <p style="margin:0;color:var(--txt2);max-width:760px" id="home-desc"></p>
+  <div class="kgrp"><h2 class="krow">Corpus</h2><div class="kpis">
+    <div class="kpi"><div class="kl" id="k-ans-l">Période</div><div class="kv"><div class="kn" id="k-ans">–</div><div class="ks" id="k-ans-s"></div></div></div>
+    <div class="kpi"><div class="kl" id="k-doc-l">Documents</div><div class="kv"><div class="kn" id="k-doc">–</div><div class="ks" id="k-doc-s"></div></div></div>
+    <div class="kpi"><div class="kl" id="k-mots-l">Mots</div><div class="kv"><div class="kn" id="k-mots">–</div><div class="ks" id="k-mots-s"></div></div></div>
+  </div></div>
+  <div class="kgrp"><h2 class="krow">Métadonnées</h2><div class="kpis">
+    <div class="kpi"><div class="kl" id="k-crit-l">Critiques</div><div class="kv"><div class="kn" id="k-crit">–</div><div class="ks" id="k-crit-s"></div></div></div>
+    <div class="kpi"><div class="kl" id="k-per-l">Périodiques</div><div class="kv"><div class="kn" id="k-per">–</div><div class="ks" id="k-per-s"></div></div></div>
+    <div class="kpi"><div class="kl" id="k-pub-l">Lieux de publication</div><div class="kv"><div class="kn" id="k-pub">–</div><div class="ks" id="k-pub-s"></div></div></div>
+  </div></div>
+  <div class="kgrp"><h2 class="krow">Entités</h2><div class="kpis">
+    <div class="kpi"><div class="kl" id="k-pers-l">Personnes citées</div><div class="kv"><div class="kn" id="k-pers">–</div><div class="ks" id="k-pers-s"></div></div></div>
+    <div class="kpi"><div class="kl" id="k-lieux-l">Lieux cités</div><div class="kv"><div class="kn" id="k-lieux">–</div><div class="ks" id="k-lieux-s"></div></div></div>
+    <div class="kpi"><div class="kl" id="k-oeuv-l">Œuvres citées</div><div class="kv"><div class="kn" id="k-oeuv">–</div><div class="ks" id="k-oeuv-s"></div></div></div>
+  </div></div>
+  <div class="kgrp"><h2 class="krow">Catégories</h2><div class="kpis">
+    <div class="kpi"><div class="kl" id="k-cat1-l">Catégorie</div><div class="kv"><div class="kn" id="k-cat1">–</div><div class="ks" id="k-cat1-s"></div></div></div>
+    <div class="kpi"><div class="kl" id="k-cat2-l">Catégorie</div><div class="kv"><div class="kn" id="k-cat2">–</div><div class="ks" id="k-cat2-s"></div></div></div>
+    <div class="kpi"><div class="kl" id="k-cat3-l">Catégorie</div><div class="kv"><div class="kn" id="k-cat3">–</div><div class="ks" id="k-cat3-s"></div></div></div>
+  </div></div>
 </section>
 
 <!-- CORPUS : ARTICLES ET RECHERCHE -->
@@ -410,8 +446,8 @@ main{min-height:calc(100vh - 240px)}
   <div class="layout">
     <aside class="fpanel lcol" aria-label="Filtres">
       <div class="fhead"><span class="t">Filtres</span><button type="button" class="breset" id="f-reset">Réinitialiser</button></div>
-      <div class="fblock"><button type="button" class="ftog" aria-expanded="true"><span>Période</span><span class="farr open">▶</span></button>
-        <div class="fbody" id="f-yr">
+      <div class="fblock"><button type="button" class="ftog" aria-expanded="false"><span>Période</span><span class="farr">▶</span></button>
+        <div class="fbody hidden" id="f-yr">
           <div class="ts-labels"><span id="ylo">1876</span><span id="yhi">1977</span></div>
           <div class="ts-track">
             <div class="ts-range" id="ts-range" style="left:0%;width:100%"></div>
@@ -428,7 +464,6 @@ main{min-height:calc(100vh - 240px)}
     </aside>
     <div class="rcol content">
       <p class="ph" id="res-count" role="status" style="margin:0;font-size:13px"></p>
-      <p id="mc-chip" hidden style="margin:0;font-size:13px"></p>
       <div class="tblw"><table id="t-corpus" class="sortable">
         <colgroup><col style="width:104px"><col style="width:16%"><col><col style="width:13%"><col style="width:15%"><col style="width:66px"><col style="width:66px"><col style="width:52px"></colgroup>
         <thead>
@@ -440,7 +475,7 @@ main{min-height:calc(100vh - 240px)}
             <th data-label="annotations"><input type="search" data-col="4" placeholder="Annotations" aria-label="Filtrer par annotation"></th>
             <th data-desc class="occ-h pert-h" title="Pertinence (MiniSearch) : 5 barres = article le plus pertinent de la recherche ; valeur exacte au survol">Pert.</th>
             <th data-desc class="occ-h" title="Nombre d'occurrences des formes retrouvées par la recherche (variantes, débuts de mots, fautes tolérées)">Occ.</th>
-            <th data-nosort><button type="button" class="btn" id="mc-addall" title="Ajouter à Mon corpus tous les articles affichés" aria-label="Ajouter à Mon corpus tous les articles affichés" style="min-height:32px;padding:0 9px;font-weight:400">☆</button></th>
+            <th data-nosort><button type="button" class="btn star-btn" id="mc-addall" aria-pressed="false" title="Afficher seulement les articles de ma sélection" aria-label="Afficher seulement les articles de ma sélection" style="min-height:32px;padding:0 9px;font-weight:400">☆</button></th>
           </tr>
         </thead>
         <tbody id="rows-corpus"></tbody>
@@ -459,7 +494,7 @@ main{min-height:calc(100vh - 240px)}
       <div style="font-size:14px;color:var(--txt2)" id="l-sub"></div>
     </div>
     <div style="flex:1 1 200px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;justify-content:flex-end">
-      <button type="button" class="btn" id="l-tei">XML-TEI</button><button type="button" class="btn star-btn" id="l-star" aria-pressed="false">☆ Mon corpus</button>
+      <button type="button" class="btn" id="l-tei">XML-TEI</button><button type="button" class="btn star-btn" id="l-star" aria-pressed="false">☆ Ma sélection</button>
     </div>
   </div>
   <div class="layout">
@@ -482,9 +517,6 @@ main{min-height:calc(100vh - 240px)}
   </div>
 </section>
 
-<!-- STATISTIQUES (en préparation) -->
-<section class="page" id="p-statistiques" data-sec="stats" data-crumb="Statistiques">
-</section>
 
 
 <!-- VISUALISATIONS -->
@@ -495,14 +527,17 @@ main{min-height:calc(100vh - 240px)}
     <button role="tab" aria-selected="false" data-tab="s-clusters">Clusters</button>
     <button role="tab" aria-selected="false" data-tab="s-wc">Nuage</button>
     <button role="tab" aria-selected="false" data-tab="s-carte">Carte</button>
+    <button role="tab" aria-selected="false" data-tab="s-ent">Entités</button>
     <button role="tab" aria-selected="false" data-tab="s-jug">Catégories</button>
   </div>
   <div class="tabp on" id="s-chronologie" role="tabpanel">
-  <div class="net-filters"><div class="vctl"></div><div class="vst"><span class="info"><button type="button" class="info-b" aria-label="À propos de cette visualisation" aria-expanded="false">ⓘ</button><span class="info-p" role="tooltip">Chaque carré est un article, placé dans son mois (ou son année quand la période est longue). Survoler un carré affiche l'article ; cliquer sur une colonne affiche ses articles ci-dessous.</span></span></div></div>
+  <div class="net-filters"><div class="vctl">
+      <div class="vrange"><span>Période</span><div class="vr-box"><div class="ts-labels"><span id="ch-ylo"></span><span id="ch-yhi"></span></div><div class="ts-track"><div class="ts-range"></div><input type="range" id="ch-y0" step="1" aria-label="Année de début"><input type="range" id="ch-y1" step="1" aria-label="Année de fin"></div></div></div>
+      <label>Regrouper <select id="ch-pas" aria-label="Regroupement"><option value="m">par mois</option><option value="y">par année</option></select></label>
+      <label class="nf-q">Centrer sur <input id="ch-q" type="search" list="ch-list" placeholder="un critique ou un périodique…" autocomplete="off"><datalist id="ch-list"></datalist></label>
+      <button type="button" class="breset" id="ch-reset">Réinitialiser</button>
+    </div><div class="vst"><span class="ph" id="ch-count" role="status"></span><span class="info"><button type="button" class="info-b" aria-label="À propos de cette visualisation" aria-expanded="false">ⓘ</button><span class="info-p" role="tooltip">Chaque carré est un article, placé dans son mois (ou son année quand la période est longue). Survoler un carré affiche l'article ; cliquer sur un carré l'ouvre.</span></span></div></div>
   <div class="cg-wrap"><div class="cg" id="tl-axis" role="img" aria-label="Nombre d'articles par période"></div><div class="cg-ax" id="tl-ticks"></div></div>
-  <div class="tl-head"><h2 id="tl-sel" style="margin:0">Tous les articles</h2><button type="button" class="btn" id="tl-all" hidden>Afficher tous les articles</button></div>
-  <div id="tl-list"></div>
-
   </div>
   <div class="tabp" id="s-reseau" role="tabpanel">
     <div class="net-filters" id="net-filters"><div class="vctl">
@@ -511,126 +546,113 @@ main{min-height:calc(100vh - 240px)}
       <label class="nf-chk"><input type="checkbox" id="nf-anon" checked> Masquer « Anonyme »</label>
       <label class="nf-q">Centrer sur <input id="nf-q" type="search" list="nf-list" placeholder="un critique ou un périodique…" autocomplete="off"><datalist id="nf-list"></datalist></label>
       <button type="button" class="breset" id="nf-reset">Réinitialiser</button>
-    </div><div class="vst"><span class="net-legend"><span><i style="background:#1F4E79"></i>Critique</span><span><i style="background:#B07800"></i>Périodique</span><span class="ph">Taille = nombre d'articles</span></span><span class="ph" id="nf-count" role="status"></span><span class="info"><button type="button" class="info-b" aria-label="À propos de cette visualisation" aria-expanded="false">ⓘ</button><span class="info-p" role="tooltip">Qui écrit dans quel périodique. Glisser un nœud pour le déplacer ; survoler pour voir ses liens ; cliquer pour ouvrir son entrée d'index.</span></span></div></div>
+    </div><div class="vst"><span class="net-legend"><span><i style="background:#1F4E79"></i><span data-lbl="author">Critique</span></span><span><i style="background:#B07800"></i><span data-lbl="venue">Périodique</span></span><span class="ph">Taille = nombre d'articles</span></span><span class="ph" id="nf-count" role="status"></span><span class="info"><button type="button" class="info-b" aria-label="À propos de cette visualisation" aria-expanded="false">ⓘ</button><span class="info-p" role="tooltip">Qui écrit dans quel <span data-lbl="venue.lc">périodique</span>. Glisser un nœud pour le déplacer ; survoler pour voir ses liens ; cliquer pour ouvrir son entrée d'index.</span></span></div></div>
     <div id="net"></div>
   </div>
   <div class="tabp" id="s-clusters" role="tabpanel">
     <div class="net-filters"><div class="vctl">
-      <label>Nombre de clusters <input type="range" id="cl-k" min="2" max="8" value="3" style="vertical-align:middle;height:auto"> <strong id="cl-kv">3</strong></label>
       <div class="vrange"><span>Période</span><div class="vr-box"><div class="ts-labels"><span id="cl-ylo"></span><span id="cl-yhi"></span></div><div class="ts-track"><div class="ts-range"></div><input type="range" id="cl-y0" step="1" aria-label="Année de début"><input type="range" id="cl-y1" step="1" aria-label="Année de fin"></div></div></div>
+      <label>Nombre de clusters <input type="range" id="cl-k" min="2" max="8" value="3" style="vertical-align:middle;height:auto"> <strong id="cl-kv">3</strong></label>
       <label class="nf-chk"><input type="checkbox" id="cl-short" checked> Écarter les textes de moins de 50 mots</label>
     </div><div class="vst"><span class="ph" id="cl-info" role="status"></span><span class="info"><button type="button" class="info-b" aria-label="À propos de cette visualisation" aria-expanded="false">ⓘ</button><span class="info-p" role="tooltip">Regroupement automatique des articles selon leur vocabulaire : pondération TF-IDF, k-means (similarité cosinus) et projection en deux dimensions (ACP). Chaque couleur est un cluster ; deux points proches emploient des mots semblables. Survoler un point affiche l'article, cliquer l'ouvre.</span></span></div></div>
     <div class="cl-wrap"><div id="cl-plot" class="cl-plot"></div><div id="cl-groups" class="cl-groups" aria-label="Clusters"></div></div>
   </div>
   <div class="tabp" id="s-wc" role="tabpanel">
     <div class="net-filters"><div class="vctl">
-      <label>Nombre de mots <input type="range" id="wc-n" min="10" max="150" step="10" value="30" style="vertical-align:middle;height:auto"> <strong id="wc-nv">30</strong></label>
       <div class="vrange"><span>Période</span><div class="vr-box"><div class="ts-labels"><span id="wc-ylo"></span><span id="wc-yhi"></span></div><div class="ts-track"><div class="ts-range"></div><input type="range" id="wc-y0" step="1" aria-label="Année de début"><input type="range" id="wc-y1" step="1" aria-label="Année de fin"></div></div></div>
+      <label>Nombre de mots <input type="range" id="wc-n" min="10" max="150" step="10" value="30" style="vertical-align:middle;height:auto"> <strong id="wc-nv">30</strong></label>
       <label class="nf-chk"><input type="checkbox" id="wc-doc"> Compter une fois par article</label>
-    </div><div class="vst"><span class="ph" id="wc-info" role="status"></span><span class="info"><button type="button" class="info-b" aria-label="À propos de cette visualisation" aria-expanded="false">ⓘ</button><span class="info-p" role="tooltip">Les mots les plus fréquents des articles de la période, hors mots grammaticaux et nom de Richepin. La taille d'un mot est proportionnelle à sa fréquence ; cocher « une fois par article » compte le nombre d'articles où il apparaît. Cliquer sur un mot le cherche dans Exploration.</span></span></div></div>
+    </div><div class="vst"><span class="ph" id="wc-info" role="status"></span><span class="info"><button type="button" class="info-b" aria-label="À propos de cette visualisation" aria-expanded="false">ⓘ</button><span class="info-p" role="tooltip">Les mots les plus fréquents des articles de la période, hors mots grammaticaux et mots exclus propres au projet. La taille d'un mot est proportionnelle à sa fréquence ; cocher « une fois par article » compte le nombre d'articles où il apparaît. Cliquer sur un mot le cherche dans Exploration.</span></span></div></div>
     <div id="wc-plot" class="wc-plot"></div>
   </div>
   <div class="tabp" id="s-carte" role="tabpanel">
-  <div class="net-filters"><div class="vctl"></div><div class="vst"></div></div>
-  <div class="empty">Aucun lieu n'est encore encodé dans le corpus. La carte des lieux de publication s'affichera quand les fichiers TEI contiendront un <code>&lt;pubPlace&gt;</code>.</div>
+  <div class="net-filters"><div class="vctl">
+      <div class="vrange"><span>Période</span><div class="vr-box"><div class="ts-labels"><span id="mp-ylo"></span><span id="mp-yhi"></span></div><div class="ts-track"><div class="ts-range"></div><input type="range" id="mp-y0" step="1" aria-label="Année de début"><input type="range" id="mp-y1" step="1" aria-label="Année de fin"></div></div></div>
+      <label class="nf-q">Centrer sur <input id="mp-q" type="search" list="mp-list" placeholder="un périodique…" autocomplete="off"><datalist id="mp-list"></datalist></label>
+    </div><div class="vst"><span class="info"><button type="button" class="info-b" aria-label="À propos de cette visualisation" aria-expanded="false">ⓘ</button><span class="info-p" role="tooltip">Chaque point est un lieu de publication ; sa taille dépend du nombre de documents parus à cet endroit. Le curseur limite la carte à une période, et « Centrer sur » ne garde que les lieux d'un périodique. Ces réglages agiront dès que les fichiers TEI contiendront des &lt;pubPlace&gt;.</span></span></div></div>
+  <div id="map" class="map" role="region" aria-label="Carte des lieux de publication"></div>
+  <p class="ph" id="map-note">Aucun lieu n'est encore encodé dans le corpus : les lieux de publication apparaîtront sur la carte quand les fichiers TEI contiendront un <code>&lt;pubPlace&gt;</code>.</p>
+  </div>
+  <div class="tabp" id="s-ent" role="tabpanel">
+  <div class="net-filters"><div class="vctl">
+      <div class="vrange"><span>Période</span><div class="vr-box"><div class="ts-labels"><span id="en-ylo"></span><span id="en-yhi"></span></div><div class="ts-track"><div class="ts-range"></div><input type="range" id="en-y0" step="1" aria-label="Année de début"><input type="range" id="en-y1" step="1" aria-label="Année de fin"></div></div></div>
+      <label>Type <select id="en-type" aria-label="Type d'entité"><option value="pers">Personnes</option><option value="lieux">Lieux</option><option value="oeuvres">Œuvres</option></select></label>
+      <label>Afficher <select id="en-n" aria-label="Nombre d'entités affichées"><option value="10">10 premières</option><option value="20" selected>20 premières</option><option value="50">50 premières</option></select></label>
+      <label>Compter <select id="en-mode" aria-label="Mode de comptage"><option value="c">les citations</option><option value="d">les documents</option></select></label>
+    </div><div class="vst"><span class="ph" id="en-count" role="status"></span><span class="info"><button type="button" class="info-b" aria-label="À propos de cette visualisation" aria-expanded="false">ⓘ</button><span class="info-p" role="tooltip">Les personnes, lieux ou œuvres les plus cités dans les documents de la période. « Les citations » compte chaque mention ; « les documents » compte les documents où l'entité apparaît au moins une fois. Cliquer sur un nom ouvre son entrée dans l'Index.</span></span></div></div>
+  <div id="en-bars"></div>
+  <p class="ph" id="en-note">Aucune entité n'est encore encodée dans le corpus : le classement se remplira quand les fichiers TEI contiendront des <code>&lt;persName&gt;</code>, <code>&lt;placeName&gt;</code> ou <code>&lt;title&gt;</code>.</p>
   </div>
   <div class="tabp" id="s-jug" role="tabpanel">
-  <div class="net-filters"><div class="vctl"></div><div class="vst"></div></div>
-  <div class="empty">Aucune annotation n'est encore encodée dans le corpus. L'évolution des jugements (valorisation / dévalorisation) s'affichera quand les fichiers TEI contiendront des <code>&lt;seg ana&gt;</code>.</div>
+  <div class="net-filters"><div class="vctl">
+      <div class="vrange"><span>Période</span><div class="vr-box"><div class="ts-labels"><span id="jg-ylo"></span><span id="jg-yhi"></span></div><div class="ts-track"><div class="ts-range"></div><input type="range" id="jg-y0" step="1" aria-label="Année de début"><input type="range" id="jg-y1" step="1" aria-label="Année de fin"></div></div></div>
+      <details class="dd" id="jg-dd"><summary>Catégories <span id="jg-n"></span></summary><div class="dd-p"><input class="fsearch" id="jg-f" type="search" placeholder="Filtrer…" aria-label="Filtrer les catégories"><div id="jg-list"></div></div></details>
+      <label>Afficher <select id="jg-mode" aria-label="Unité"><option value="n">en nombre</option><option value="p">en pourcentage</option></select></label>
+    </div><div class="vst"><span class="ph" id="jg-count" role="status"></span><span class="info"><button type="button" class="info-b" aria-label="À propos de cette visualisation" aria-expanded="false">ⓘ</button><span class="info-p" role="tooltip">Évolution, année par année, du nombre de passages annotés dans chaque catégorie choisie. « En pourcentage » rapporte chaque catégorie à l'ensemble des passages annotés de l'année, pour comparer des années qui comptent plus ou moins d'articles. Par défaut, les cinq catégories les plus fréquentes sont cochées.</span></span></div></div>
+  <div id="jg-plot" class="map" role="img" aria-label="Évolution des catégories par année"></div>
+  <p class="ph" id="jg-note">Aucune annotation n'est encore encodée dans le corpus : le graphique se remplira quand les fichiers TEI contiendront des <code>&lt;seg ana&gt;</code>.</p>
   </div>
 </section>
 
-<!-- MON CORPUS -->
-<section class="page" id="p-moncorpus" data-sec="moncorpus" data-crumb="Mon corpus">
-  <p style="color:var(--txt2);max-width:760px;margin-top:0">Ajoutez des articles avec ☆ dans Exploration ou dans la page de lecture. Votre sélection est enregistrée dans ce navigateur uniquement ; exportez-la pour la garder ou la partager.</p>
-  <div class="mc-bar">
-    <button type="button" class="btn" id="mc-restrict">Limiter l'exploration à ce corpus</button>
-    <button type="button" class="btn" id="mc-export">Exporter</button>
-  </div>
-  <p class="ph" id="mc-msg" role="status" style="font-size:13px;margin:0 0 8px"></p>
-  <div class="tblw"><table><thead><tr><th>Date</th><th>Critique</th><th>Titre</th><th>Périodique</th><th><button type="button" class="btn" id="mc-clear" title="Retirer tous les articles de Mon corpus" aria-label="Retirer tous les articles de Mon corpus" style="min-height:30px">✕</button></th></tr></thead><tbody id="rows-mc"></tbody></table></div>
-</section>
 
 <!-- INDEX -->
 <section class="page" id="p-index-personnes" data-sec="index" data-crumb="Index › Personnes">
-  <nav class="tabs ixnav" aria-label="Index"><a href="#index-personnes">Personnes</a><a href="#index-lieux">Lieux</a><a href="#index-oeuvres">Œuvres</a><span class="ixsep" aria-hidden="true"></span><a href="#index-critiques">Critiques</a><a href="#index-periodiques">Périodiques</a><a href="#index-pubplaces">Lieux de publication</a></nav>
-  <div class="alpha" data-tbody="ix-pers"></div>
-  <div class="tblw"><table class="sortable"><thead><tr><th>Nom</th><th>Articles</th><th>Occurrences</th></tr></thead><tbody id="ix-pers"></tbody></table></div>
+  <nav class="tabs ixnav" aria-label="Index"><a href="#index-personnes">Personnes</a><a href="#index-lieux">Lieux</a><a href="#index-oeuvres">Œuvres</a><span class="ixsep" aria-hidden="true"></span><a href="#index-critiques" data-lbl="author.pl">Critiques</a><a href="#index-periodiques" data-lbl="venue.pl">Périodiques</a><a href="#index-pubplaces" data-lbl="place.pl">Lieux de publication</a></nav>
+  <div class="net-filters"><div class="vctl"><div class="alpha" data-tbody="ix-pers"></div></div></div>
+  <div class="tblw"><table class="sortable"><thead><tr><th>Personne</th><th>Document</th><th>Occurrence</th></tr></thead><tbody id="ix-pers"></tbody></table></div>
   <p class="ph ix-note">Index construit uniquement à partir des personnes balisées <code>&lt;persName&gt;</code> dans les textes TEI.</p>
 </section>
 <section class="page" id="p-index-lieux" data-sec="index" data-crumb="Index › Lieux">
-  <nav class="tabs ixnav" aria-label="Index"><a href="#index-personnes">Personnes</a><a href="#index-lieux">Lieux</a><a href="#index-oeuvres">Œuvres</a><span class="ixsep" aria-hidden="true"></span><a href="#index-critiques">Critiques</a><a href="#index-periodiques">Périodiques</a><a href="#index-pubplaces">Lieux de publication</a></nav>
-  <div class="alpha" data-tbody="ix-lieux"></div>
-  <div class="tblw"><table class="sortable"><thead><tr><th>Lieu</th><th>Articles</th><th>Occurrences</th></tr></thead><tbody id="ix-lieux"></tbody></table></div>
+  <nav class="tabs ixnav" aria-label="Index"><a href="#index-personnes">Personnes</a><a href="#index-lieux">Lieux</a><a href="#index-oeuvres">Œuvres</a><span class="ixsep" aria-hidden="true"></span><a href="#index-critiques" data-lbl="author.pl">Critiques</a><a href="#index-periodiques" data-lbl="venue.pl">Périodiques</a><a href="#index-pubplaces" data-lbl="place.pl">Lieux de publication</a></nav>
+  <div class="net-filters"><div class="vctl"><div class="alpha" data-tbody="ix-lieux"></div></div></div>
+  <div class="tblw"><table class="sortable"><thead><tr><th>Lieu</th><th>Document</th><th>Occurrence</th></tr></thead><tbody id="ix-lieux"></tbody></table></div>
   <p class="ph ix-note">Index construit uniquement à partir des lieux balisés <code>&lt;placeName&gt;</code> dans les textes TEI.</p>
 </section>
 <section class="page" id="p-index-oeuvres" data-sec="index" data-crumb="Index › Œuvres">
-  <nav class="tabs ixnav" aria-label="Index"><a href="#index-personnes">Personnes</a><a href="#index-lieux">Lieux</a><a href="#index-oeuvres">Œuvres</a><span class="ixsep" aria-hidden="true"></span><a href="#index-critiques">Critiques</a><a href="#index-periodiques">Périodiques</a><a href="#index-pubplaces">Lieux de publication</a></nav>
-  <div class="alpha" data-tbody="ix-oeuvres"></div>
-  <div class="tblw"><table class="sortable"><thead><tr><th>Œuvre</th><th>Articles</th><th>Occurrences</th></tr></thead><tbody id="ix-oeuvres"></tbody></table></div>
+  <nav class="tabs ixnav" aria-label="Index"><a href="#index-personnes">Personnes</a><a href="#index-lieux">Lieux</a><a href="#index-oeuvres">Œuvres</a><span class="ixsep" aria-hidden="true"></span><a href="#index-critiques" data-lbl="author.pl">Critiques</a><a href="#index-periodiques" data-lbl="venue.pl">Périodiques</a><a href="#index-pubplaces" data-lbl="place.pl">Lieux de publication</a></nav>
+  <div class="net-filters"><div class="vctl"><div class="alpha" data-tbody="ix-oeuvres"></div></div></div>
+  <div class="tblw"><table class="sortable"><thead><tr><th>Œuvre</th><th>Document</th><th>Occurrence</th></tr></thead><tbody id="ix-oeuvres"></tbody></table></div>
   <p class="ph ix-note">Index construit uniquement à partir des œuvres balisées <code>&lt;title&gt;</code> dans les textes TEI.</p>
 </section>
 <section class="page" id="p-index-critiques" data-sec="index" data-crumb="Index › Critiques">
-  <nav class="tabs ixnav" aria-label="Index"><a href="#index-personnes">Personnes</a><a href="#index-lieux">Lieux</a><a href="#index-oeuvres">Œuvres</a><span class="ixsep" aria-hidden="true"></span><a href="#index-critiques">Critiques</a><a href="#index-periodiques">Périodiques</a><a href="#index-pubplaces">Lieux de publication</a></nav>
-  <div class="alpha" data-tbody="ix-crit"></div>
-  <div class="tblw"><table class="sortable"><thead><tr><th>Nom</th><th>Articles</th><th>Périodiques</th></tr></thead><tbody id="ix-crit"></tbody></table></div>
+  <nav class="tabs ixnav" aria-label="Index"><a href="#index-personnes">Personnes</a><a href="#index-lieux">Lieux</a><a href="#index-oeuvres">Œuvres</a><span class="ixsep" aria-hidden="true"></span><a href="#index-critiques" data-lbl="author.pl">Critiques</a><a href="#index-periodiques" data-lbl="venue.pl">Périodiques</a><a href="#index-pubplaces" data-lbl="place.pl">Lieux de publication</a></nav>
+  <div class="net-filters"><div class="vctl"><div class="alpha" data-tbody="ix-crit"></div></div></div>
+  <div class="tblw"><table class="sortable"><thead><tr><th data-lbl="author">Critique</th><th>Document</th><th data-lbl="venue">Périodique</th></tr></thead><tbody id="ix-crit"></tbody></table></div>
   <p class="ph ix-note">Index construit à partir des auteurs des articles, renseignés <code>&lt;author&gt;</code> dans les notices TEI (à défaut, dans le <code>&lt;head&gt;</code>).</p>
 </section>
 <section class="page" id="p-index-periodiques" data-sec="index" data-crumb="Index › Périodiques">
-  <nav class="tabs ixnav" aria-label="Index"><a href="#index-personnes">Personnes</a><a href="#index-lieux">Lieux</a><a href="#index-oeuvres">Œuvres</a><span class="ixsep" aria-hidden="true"></span><a href="#index-critiques">Critiques</a><a href="#index-periodiques">Périodiques</a><a href="#index-pubplaces">Lieux de publication</a></nav>
-  <div class="alpha" data-tbody="ix-per"></div>
-  <div class="tblw"><table class="sortable"><thead><tr><th>Titre</th><th>Articles</th><th>Critiques</th></tr></thead><tbody id="ix-per"></tbody></table></div>
+  <nav class="tabs ixnav" aria-label="Index"><a href="#index-personnes">Personnes</a><a href="#index-lieux">Lieux</a><a href="#index-oeuvres">Œuvres</a><span class="ixsep" aria-hidden="true"></span><a href="#index-critiques" data-lbl="author.pl">Critiques</a><a href="#index-periodiques" data-lbl="venue.pl">Périodiques</a><a href="#index-pubplaces" data-lbl="place.pl">Lieux de publication</a></nav>
+  <div class="net-filters"><div class="vctl"><div class="alpha" data-tbody="ix-per"></div></div></div>
+  <div class="tblw"><table class="sortable"><thead><tr><th data-lbl="venue">Périodique</th><th>Document</th><th data-lbl="author">Critique</th></tr></thead><tbody id="ix-per"></tbody></table></div>
   <p class="ph ix-note">Index construit à partir des périodiques renseignés <code>&lt;title level="j"&gt;</code> dans les notices TEI (à défaut, dans le <code>&lt;head&gt;</code>).</p>
 </section>
 <section class="page" id="p-index-pubplaces" data-sec="index" data-crumb="Index › Lieux de publication">
-  <nav class="tabs ixnav" aria-label="Index"><a href="#index-personnes">Personnes</a><a href="#index-lieux">Lieux</a><a href="#index-oeuvres">Œuvres</a><span class="ixsep" aria-hidden="true"></span><a href="#index-critiques">Critiques</a><a href="#index-periodiques">Périodiques</a><a href="#index-pubplaces">Lieux de publication</a></nav>
-  <div class="alpha" data-tbody="ix-pub"></div>
-  <div class="tblw"><table class="sortable"><thead><tr><th>Lieu</th><th>Articles</th><th>Périodiques</th></tr></thead><tbody id="ix-pub"></tbody></table></div>
+  <nav class="tabs ixnav" aria-label="Index"><a href="#index-personnes">Personnes</a><a href="#index-lieux">Lieux</a><a href="#index-oeuvres">Œuvres</a><span class="ixsep" aria-hidden="true"></span><a href="#index-critiques" data-lbl="author.pl">Critiques</a><a href="#index-periodiques" data-lbl="venue.pl">Périodiques</a><a href="#index-pubplaces" data-lbl="place.pl">Lieux de publication</a></nav>
+  <div class="net-filters"><div class="vctl"><div class="alpha" data-tbody="ix-pub"></div></div></div>
+  <div class="tblw"><table class="sortable"><thead><tr><th data-lbl="place">Lieu de publication</th><th>Document</th><th data-lbl="venue">Périodique</th></tr></thead><tbody id="ix-pub"></tbody></table></div>
   <p class="ph ix-note">Index construit uniquement à partir des lieux de publication renseignés <code>&lt;pubPlace&gt;</code> dans les notices TEI.</p>
 </section>
 
 <!-- LE PROJET -->
-<section class="page" id="p-apropos" data-sec="apropos" data-crumb="Le projet">
-  <h2 class="psec first" id="s-presentation">Présentation</h2>
+<section class="page" id="p-apropos" data-sec="apropos" data-crumb="À propos">
+  <div class="tabs" role="tablist" id="pr-tabs">
+    <button role="tab" aria-selected="true" data-tab="s-presentation">Le projet</button>
+    <button role="tab" aria-selected="false" data-tab="s-annotation">Guide d'utilisation</button>
+  </div>
+  <div class="tabp on" id="s-presentation" role="tabpanel">
+  <div class="net-filters"><div class="vctl"></div></div>
   <div class="grid">
-    <div class="box"><h3>Le projet</h3><p class="ph">Description du projet…</p></div>
-    <div class="box"><h3>Équipe</h3><p class="ph">Équipe…</p></div>
-    <div class="box"><h3>Citer</h3><p class="ph">Publication à venir (Humanistica…)</p></div>
-    <div class="box"><h3>Licence et contact</h3><p class="ph">[Licence des données et du code · adresse de contact (Justine ?)]</p></div>
+    <div class="box"><h3>Description</h3><p class="ph" id="pr-description"></p></div>
+    <div class="box"><h3>Équipe</h3><p class="ph" id="pr-team"></p></div>
+    <div class="box"><h3>Citer</h3><p class="ph" id="pr-cite"></p></div>
+    <div class="box"><h3>Licence et contact</h3><p class="ph" id="pr-license"></p></div>
+  </div>
+  </div>
+  <div class="tabp" id="s-annotation" role="tabpanel">
+  <div class="net-filters"><div class="vctl"></div></div>
   </div>
 
-  <h2 class="psec" id="s-edition">Principes d'édition</h2>
-  <div class="grid">
-    <div class="box"><h3>Constitution du corpus</h3><p id="pe-corpus" style="margin:0"></p></div>
-    <div class="box"><h3>Métadonnées</h3><p style="margin:0">Lues dans la notice <code>sourceDesc/bibl</code> de chaque fichier TEI, ou à défaut dans le <code>&lt;head&gt;</code> de l'article. Les balises <code>&lt;keywords&gt;</code> ne sont pas utilisées.</p></div>
-    <div class="box"><h3>Établissement du texte</h3><p class="todo">À rédiger.</p></div>
-    <div class="box"><h3>Droits</h3><p class="todo">À rédiger.</p></div>
-  </div>
 
-  <h2 class="psec" id="s-annotation">Typologie et guide d'annotation</h2>
-  <p style="color:var(--txt2);max-width:760px">Une catégorie, à deux valeurs opposées.</p>
-  <div class="tblw"><table><thead><tr><th>Catégorie</th><th>Valeurs</th><th>Question diagnostique</th><th>Encodage TEI (piste)</th></tr></thead><tbody>
-    <tr><td>Évaluation</td><td><span class="chip a-valorisation">valorisation</span> / <span class="chip a-devalorisation">dévalorisation</span></td><td>Le critique valorise-t-il ou dévalorise-t-il ce qu'il commente ?</td><td>@ana="#valorisation" / @ana="#devalorisation"</td></tr>
-  </tbody></table></div>
-  <h3 style="margin-top:20px">Arbre de décision</h3>
-  <p class="todo">À rédiger.</p>
-  <h3 style="margin-top:20px">Accord inter-annotateurs</h3>
-  <p class="todo">À rédiger.</p>
-
-  <h2 class="psec" id="s-tei">Schéma TEI et téléchargements</h2>
-  <div class="grid">
-    <div class="box"><h3>Modèle d'encodage</h3><p style="margin:0 0 10px">Modèle TEI d'un article, avec la notice bibliographique et la taxonomie des annotations.</p><a class="btn" href="templates/model_article.xml" download>Télécharger le modèle</a></div>
-    <div class="box"><h3>Exemple encodé</h3><pre style="font-size:12px;white-space:pre-wrap;margin:0">&lt;seg ana="#devalorisation"
-     cert="medium" resp="#XX"&gt;…&lt;/seg&gt;</pre></div>
-    <div class="box"><h3>Fichiers du corpus</h3><ul id="dl-list" style="margin:0;padding-left:18px;max-height:300px;overflow:auto"></ul></div>
-  </div>
-
-  <h2 class="psec" id="s-partenaires">Partenaires</h2>
-  <div class="logos">
-    <a href="https://www.univ-lorraine.fr/" title="Université de Lorraine"><img src="assets/logos/univ-lorraine.svg" alt="Université de Lorraine"></a>
-    <a href="https://www.univ-reims.fr/" title="Université de Reims Champagne-Ardenne"><img src="assets/logos/univ-reims.png" alt="Université de Reims Champagne-Ardenne"></a>
-    <a href="https://obtic.sorbonne-universite.fr/" title="ObTIC — Sorbonne Université"><img src="assets/logos/obtic.png" alt="ObTIC, Observatoire des textes, des idées et des corpus"></a>
-  </div>
 
 </section>
 
@@ -674,7 +696,7 @@ main{min-height:calc(100vh - 240px)}
         </select>
       </div>
       <label for="ai-q" class="sr">Question</label>
-      <textarea class="mta" id="ai-q" placeholder="Ex. Que reproche Barbey d'Aurevilly à La Chanson des gueux ?&#10;Ex. Dans quels articles Richepin n'est-il cité qu'en passant ?"></textarea>
+      <textarea class="mta" id="ai-q" placeholder="Ex. Quels arguments reviennent le plus souvent dans ces textes ?&#10;Ex. Quels documents défendent un avis opposé ?"></textarea>
       <div class="mactions">
         <button type="button" class="btn pri" id="msend">Envoyer ↵</button>
         <span class="mstatus" id="mstatus" role="status"></span>
@@ -685,14 +707,43 @@ main{min-height:calc(100vh - 240px)}
 </div>
 
 <footer class="bottom"><div class="wrap botbar">
-  <a class="brand" href="#accueil">Ariane</a>
   <span id="credit" data-fr="Developed by Motasem Alrahabi (ObTIC, Sorbonne Université, 2026), with AI-assisted components." data-en="Developed by Motasem Alrahabi (ObTIC, Sorbonne Université, 2026), with AI-assisted components.">Developed by Motasem Alrahabi (ObTIC, Sorbonne Université, 2026), with AI-assisted components.</span>
 </div></footer>
 
 <script>
 function startApp(){
+  // ===== Réglages du projet (project.json) : libellés des métadonnées, titre, présentation, couleurs =====
+  var P=window.PROJET||{},PL=P.labels||{},DEFL={author:'Auteur',venue:'Publication',place:'Lieu de publication'};
+  function plur(s){var w=s.split(' '),f=w[0];if(!/[sxz]$/i.test(f)){if(/(eu|au)$/i.test(f))f+='x';else if(/al$/i.test(f))f=f.slice(0,-2)+'aux';else f+='s'}w[0]=f;return w.join(' ')}
+  function lb(k,pl,lc){var v=PL[k]||DEFL[k],t=Array.isArray(v)?(pl?(v[1]||plur(v[0])):v[0]):(pl?plur(v):v);return lc?t.toLowerCase():t}
+  window.lb=lb;
   function $(id){return document.getElementById(id)}
   var DATA=window.CORPUS||[];
+  // Catégories : lues dans le TEI (taxonomie et @ana), couleurs prises dans project.json, sinon dans une palette
+  var TAXO=window.TAXO||{},CATN={};
+  DATA.forEach(function(d){(d.annotations||[]).forEach(function(an){(an.ana||'').split(/\s+/).forEach(function(x){x=x.replace(/^#/,'');if(x)CATN[x]=(CATN[x]||0)+1})})});
+  var CODES=[];Object.keys(TAXO).concat(Object.keys(P.colors||{}),Object.keys(CATN)).forEach(function(c){if(CODES.indexOf(c)<0)CODES.push(c)});
+  function catLab(c){return TAXO[c]||(c.charAt(0).toUpperCase()+c.slice(1))}
+  var PALL=['#C3E6B8','#F6C9C0','#D6E4F5','#F1E8BE','#E2D8F3','#F8D9B8','#CFE8E6','#EBD0DA'];
+  function darken(h,f){var n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;function c(v){return Math.round(v*(1-f)).toString(16).padStart(2,'0')}return '#'+c(r)+c(g)+c(b)}
+  var VALS=CODES.map(function(c){return [c,catLab(c)]}),COL={};
+  CODES.forEach(function(c,i){var v=(P.colors||{})[c];COL[c]=/^#[0-9a-f]{6}$/i.test(v||'')?v:PALL[i%PALL.length]});
+  (function(){var css=CODES.map(function(c){var k=c.replace(/[^\w-]/g,'');return '.a-'+k+'{background:'+COL[c]+'}.texte .seg sup.a-'+k+'{background:'+darken(COL[c],.12)+'}.hide-'+k+' .seg sup.a-'+k+'{display:none}'}).join('\n');var st=document.createElement('style');st.textContent=css;document.head.appendChild(st)})();
+  // Titre, présentation et libellés affichés
+  // Onglet « Le projet » : quatre blocs remplis par la clé project de project.json
+  ['description','team','cite','license'].forEach(function(k){var e=document.getElementById('pr-'+k),v=(P.project||{})[k];if(e){e.textContent=v||'À compléter dans project.json.';e.classList.toggle('todo',!v)}});
+  document.getElementById('home-title').textContent=P.title||'Ariane';document.getElementById('home-desc').textContent=P.description||'';
+  document.querySelectorAll('[data-lbl]').forEach(function(e){var a=e.dataset.lbl.split('.');e.textContent=lb(a[0],a.indexOf('pl')>0,a.indexOf('lc')>0)});
+  (function(){var i1=document.querySelector('#t-corpus .colf input[data-col="1"]'),i3=document.querySelector('#t-corpus .colf input[data-col="3"]');
+    i1.placeholder=lb('author');i1.setAttribute('aria-label','Filtrer par '+lb('author',0,1));i1.parentNode.dataset.label=lb('author',0,1);
+    i3.placeholder=lb('venue');i3.setAttribute('aria-label','Filtrer par '+lb('venue',0,1));i3.parentNode.dataset.label=lb('venue',0,1);
+    ['ch-q','nf-q'].forEach(function(id){var x=document.getElementById(id);if(x)x.placeholder=lb('author')+' ou '+lb('venue',0,1)+'…'});
+    var mq=document.getElementById('mp-q');if(mq)mq.placeholder=lb('venue')+'…';
+    [['p-index-critiques','author'],['p-index-periodiques','venue'],['p-index-pubplaces','place']].forEach(function(x){var e=document.getElementById(x[0]);if(e)e.dataset.crumb='Index › '+lb(x[1],1)});
+    [['k-crit-l','author'],['k-per-l','venue'],['k-pub-l','place']].forEach(function(x){var e=document.getElementById(x[0]);if(e)e.textContent=lb(x[1],1)});
+  })();
+  // « Centrer sur » : « Critique : X » / « Périodique : X »
+  function focusParse(v){var A=lb('author')+' : ',V=lb('venue')+' : ';if(v.indexOf(A)===0)return {k:'author',t:'c',v:v.slice(A.length)};if(v.indexOf(V)===0)return {k:'journal',t:'j',v:v.slice(V.length)};return null}
   var MOISN=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
   function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function ndate(iso){var m=/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/.exec(iso||'');if(!m)return iso||'';return (m[3]?m[3]+'/':'')+(m[2]?m[2]+'/':'')+m[1]}
@@ -710,17 +761,6 @@ function startApp(){
     lo.addEventListener('input',paint);hi.addEventListener('input',paint);paint();
     return {paint:paint,reset:function(){lo.value=y0;hi.value=y1;paint()}};
   }
-  function bars(el){
-    var mx=Math.max.apply(null,YEARS.map(function(y){return y[1]}).concat([1])),step=Math.ceil(YEARS.length/16)||1;
-    el.innerHTML=YEARS.length?YEARS.map(function(y){return '<div title="'+y[0]+' : '+y[1]+' article'+(y[1]>1?'s':'')+'" data-y="'+y[0]+'" style="height:'+Math.max(4,y[1]/mx*100)+'%"></div>'}).join(''):'';
-    var ax=el.nextElementSibling;
-    if(ax&&ax.classList.contains('hist-axis'))ax.innerHTML=YEARS.map(function(y,i){return '<span>'+(i%step===0||i===YEARS.length-1?y[0]:'')+'</span>'}).join('');
-  }
-  document.querySelectorAll('.yr-range').forEach(function(e){e.textContent=YEARS.length?(YEARS.length>1?', '+YEARS[0][0]+'–'+YEARS[YEARS.length-1][0]:', '+YEARS[0][0]):''});
-  bars($('hist-home'));
-  // Chiffres clés
-  $('st-art').textContent=DATA.length;$('st-crit').textContent=uniq('author').length;$('st-per').textContent=uniq('journal').length;
-  $('st-ann').textContent=DATA.reduce(function(n,d){return n+(d.annotations||[]).length},0);
 
   // Filtres (mise en forme reprise de Risala)
   function fblock(title,items,open,search){
@@ -737,8 +777,8 @@ function startApp(){
       html+=items.map(function(it){return '<label class="fi"><input type="checkbox" data-k="'+key+'" value="'+esc(it[0])+'"><span class="fn">'+esc(it[0])+'</span><span class="fc">['+it[1]+']</span></label>'}).join('')}
     return html+'</div></div>';
   }
-  $('fblocks-meta').innerHTML=fblockD('Critique','author',uniq('author'),true)+fblockD('Périodique','journal',uniq('journal'),true)+fblockD('Lieu de publication','place',DATA.some(function(d){return d.place})?uniq('place'):[],true);
-  $('f-ann').innerHTML=[['valorisation','Valorisation'],['devalorisation','Dévalorisation']].map(function(c){return '<label class="fi"><input type="checkbox" data-k="ann" value="'+c[0]+'"><span class="fn"><span class="chip a-'+c[0]+'">'+c[1]+'</span></span><span class="fc">[0]</span></label>'}).join('');
+  $('fblocks-meta').innerHTML=fblockD(lb('author'),'author',uniq('author'),true)+fblockD(lb('venue'),'journal',uniq('journal'),true)+fblockD(lb('place'),'place',DATA.some(function(d){return d.place})?uniq('place'):[],true);
+  $('f-ann').innerHTML=VALS.map(function(c){return '<label class="fi"><input type="checkbox" data-k="ann" value="'+c[0]+'"><span class="fn"><span class="chip a-'+c[0]+'">'+c[1]+'</span></span><span class="fc">[0]</span></label>'}).join('');
   function agg(field){var m={};DATA.forEach(function(d){(d[field]||[]).forEach(function(p){var e=m[p.key]=m[p.key]||{key:p.key,label:p.label,arts:0,occ:0};e.arts++;e.occ+=p.count})});return Object.keys(m).map(function(k){return m[k]}).sort(function(a,b){return fold(a.label).localeCompare(fold(b.label),'fr')})}
   var ENT={pers:agg('persons'),lieux:agg('places'),oeuvres:agg('works')};
   var ENTF={pers:'persons',lieux:'places',oeuvres:'works'};
@@ -786,35 +826,19 @@ function startApp(){
   function mcHas(id){return MC.sets[MC.active].indexOf(id)>-1}
   function mcToggle(id){var a=MC.sets[MC.active],i=a.indexOf(id);if(i>-1)a.splice(i,1);else a.push(id);mcSave()}
   function visIds(){return [].filter.call(document.querySelectorAll('#t-corpus tr.art'),function(tr){return tr.style.display!=='none'}).map(function(tr){return tr.id.slice(4)})}
-  function paintAll(){var b=$('mc-addall');if(!b)return;var v=visIds(),all=v.length>0&&v.every(mcHas);b.textContent=all?'★':'☆';b.classList.add('star-btn');b.setAttribute('aria-pressed',all);var t=all?'Retirer de Mon corpus tous les articles affichés':'Ajouter à Mon corpus tous les articles affichés';b.title=t;b.setAttribute('aria-label',t)}
+  function paintAll(){var b=$('mc-addall');if(!b)return;var on=!!MC.restrict;b.textContent=on?'★':'☆';b.setAttribute('aria-pressed',on);var t=on?'Afficher tout le corpus':'Afficher seulement les articles de ma sélection ('+MC.sets[MC.active].length+')';b.title=t;b.setAttribute('aria-label',t);var x=$('csv-export'),nv=visIds().length;if(x){var q=nv>1?'les '+nv+' articles':nv?'l’article':'aucun article';x.title='Exporte '+q+(on?' de votre sélection':nv>1?' affichés':' affiché')}}
   window.paintAll=paintAll;
-  function mcMsg(t){$('mc-msg').textContent=t}
   function mcPaint(){
-    document.querySelectorAll('.star').forEach(function(b){var on=mcHas(b.dataset.id);b.textContent=on?'★':'☆';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Retirer de Mon corpus':'Ajouter à Mon corpus')});
+    document.querySelectorAll('.star').forEach(function(b){var on=mcHas(b.dataset.id);b.textContent=on?'★':'☆';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Retirer de ma sélection':'Ajouter à ma sélection')});
     paintAll();
-    if(window.CUR_ID){var on=mcHas(CUR_ID);$('l-star').textContent=on?'★ Dans Mon corpus':'☆ Mon corpus';$('l-star').setAttribute('aria-pressed',on)}
-    var ids=MC.sets[MC.active],rows=DATA.filter(function(d){return ids.indexOf(d.id)>-1});
-    $('rows-mc').innerHTML=rows.length?rows.map(function(d){return '<tr><td style="white-space:nowrap">'+fdate(d.date)+'</td><td>'+esc(d.author||'—')+'</td><td><a href="#lecture-'+esc(d.id)+'">'+esc(d.title||'[Sans titre]')+'</a></td><td><em>'+esc(d.journal||'—')+'</em></td><td><button type="button" class="btn mc-rm" data-id="'+esc(d.id)+'" aria-label="Retirer de ce corpus" style="min-height:30px">✕</button></td></tr>'}).join(''):'<tr><td colspan="5" class="ph" style="font-size:14px">Ce corpus est vide. Ajoutez des articles avec ☆ dans Exploration.</td></tr>';
-    var nav=document.querySelector('nav.main a[data-sec="moncorpus"]');if(nav){nav.dataset.fr='Mon corpus';var n=MC.sets[MC.active].length;nav.textContent=(document.documentElement.lang==='en'?'My corpus':'Mon corpus')+(n?' ('+n+')':'')}
-    $('mc-restrict').textContent=MC.restrict?'Afficher tout le corpus dans l\'exploration':'Limiter l\'exploration à ce corpus';
+    if(window.CUR_ID){var on=mcHas(CUR_ID);$('l-star').textContent=on?'★ Dans ma sélection':'☆ Ma sélection';$('l-star').setAttribute('aria-pressed',on)}
     if(window.applyFilters&&$('rows-corpus').children.length)applyFilters();
   }
   document.addEventListener('click',function(e){
     var b=e.target.closest('.star');if(b){mcToggle(b.dataset.id);return}
-    var r=e.target.closest('.mc-rm');if(r){mcToggle(r.dataset.id);return}
-    if(e.target.id==='mc-unrestrict'){MC.restrict=false;mcSave()}
   });
   $('l-star').addEventListener('click',function(){if(window.CUR_ID)mcToggle(CUR_ID)});
-  var clrT;$('mc-clear').addEventListener('click',function(){
-    var b=$('mc-clear');if(!MC.sets[MC.active].length)return;
-    if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Tout retirer ?';clearTimeout(clrT);clrT=setTimeout(function(){delete b.dataset.armed;b.textContent='✕'},4000);return}
-    delete b.dataset.armed;b.textContent='✕';MC.sets[MC.active]=[];MC.restrict=false;mcSave();
-  });
-  $('mc-addall').addEventListener('click',function(){var a=MC.sets[MC.active],v=visIds(),all=v.length>0&&v.every(mcHas),n=0;
-    v.forEach(function(id){var k=a.indexOf(id);if(all){if(k>-1){a.splice(k,1);n++}}else if(k<0){a.push(id);n++}});
-    mcSave();$('res-count').textContent=n+' article'+(n>1?'s':'')+(all?' retiré'+(n>1?'s':'')+' de':' ajouté'+(n>1?'s':'')+' à')+' « '+MC.active+' »'});
-  $('mc-restrict').addEventListener('click',function(){MC.restrict=!MC.restrict;mcSave();if(MC.restrict)location.hash='corpus'});
-  $('mc-export').addEventListener('click',function(){var blob=new Blob([JSON.stringify({nom:MC.active,articles:MC.sets[MC.active]},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mon-corpus-'+MC.active.replace(/[^\w-]+/g,'_')+'.json';document.body.appendChild(a);a.click();a.remove()});
+  $('mc-addall').addEventListener('click',function(){MC.restrict=!MC.restrict;mcSave()});
 
   // Export CSV des articles affichés (UTF-8 avec BOM, lisible par Excel, comme dans Risala)
   $('csv-export').addEventListener('click',function(){
@@ -824,7 +848,7 @@ function startApp(){
     var h=['id','date','auteur','titre','periodique','lieu','page','source'].concat(q?['occurrences « '+q+' »']:[]).concat(['annotations','texte']);
     var rows=vis.map(function(d){return [d.id,d.date,d.author,d.title,d.journal,d.place,d.page,d.source].concat(q?[occ(d,q)]:[]).concat([(d.annotations||[]).map(function(a){return a.ana}).join(' ; '),d.text]).map(c).join(',')});
     var blob=new Blob(['﻿'+[h.map(c).join(',')].concat(rows).join('\r\n')],{type:'text/csv;charset=utf-8'});
-    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='richepin_selection.csv';document.body.appendChild(a);a.click();a.remove();
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=MC.restrict?'export_selection.csv':'export_corpus.csv';document.body.appendChild(a);a.click();a.remove();
     $('res-count').textContent=vis.length+' article'+(vis.length>1?'s':'')+' exporté'+(vis.length>1?'s':'')+' en CSV';
   });
 
@@ -911,22 +935,23 @@ function startApp(){
       var oc=tr.querySelector('td.occ:not(.pert)');oc.dataset.sort=('00000'+(q?n:0)).slice(-6);oc.textContent=q?String(n):'';
       tr.querySelector('a.tl').href='#lecture-'+d.id+(q?'~'+encodeURIComponent($('mots').value.trim()):'');
     });
+    // Filtre « ma sélection » actif sans article étoilé : message à la place du tableau vide
+    var em=$('mc-empty');if(!em){em=document.createElement('tr');em.id='mc-empty';em.innerHTML='<td colspan="8" class="ph" style="font-size:14px;white-space:normal">Aucun article étoilé. Cliquez sur ☆ dans une ligne pour l’ajouter à votre sélection.</td>';$('rows-corpus').appendChild(em)}
+    em.style.display=MC.restrict&&!MC.sets[MC.active].length?'':'none';
     if(window.paintAll)paintAll();
     liveCount();
     var rq=$('mots').value.trim();if(rq!==lastQ){lastQ=rq;sortPert(!!(rq&&C.R))}
     var nd=DATA.filter(function(d){return !year(d)}).length;
-    $('res-count').textContent=shown+' article'+(shown>1?'s':'')+' sur '+DATA.length+(nd?' — '+nd+' sans date lisible (masqué'+(nd>1?'s':'')+' dès que la période est restreinte)':'');
-    var chip=$('mc-chip');chip.hidden=!MC.restrict;if(MC.restrict)chip.innerHTML='Exploration limitée au corpus « '+esc(MC.active)+' » <button type="button" class="chip-x" id="mc-unrestrict">Afficher tout le corpus</button>';
+    $('res-count').textContent=(MC.restrict?shown+' article'+(shown>1?'s':'')+' dans votre sélection ('+MC.sets[MC.active].length+' au total)':shown+' article'+(shown>1?'s':'')+' sur '+DATA.length)+(nd?' — '+nd+' sans date lisible (masqué'+(nd>1?'s':'')+' dès que la période est restreinte)':'');
   };
   $('rows-corpus').innerHTML=DATA.map(function(d){
-    return '<tr class="art" id="row-'+esc(d.id)+'"><td data-sort="'+esc(d.date)+'" title="'+esc(fdate(d.date))+'">'+ndate(d.date)+'</td><td><a href="#index-critiques" class="ix-jump" data-tb="ix-crit" data-v="'+esc(d.author||'')+'" title="Voir dans l’index des critiques">'+esc(d.author||'—')+'</a></td><td><div class="tcell"><a class="tl" href="#lecture-'+esc(d.id)+'" title="'+esc(d.title||'[Sans titre]')+'">'+esc(d.title||'[Sans titre]')+'</a></div></td><td><a href="#index-periodiques" class="ix-jump" data-tb="ix-per" data-v="'+esc(d.journal||'')+'" title="Voir dans l’index des périodiques">'+esc(d.journal||'—')+'</a></td><td data-sort="" data-search=""></td><td class="occ pert" data-sort="0"></td><td class="occ" data-sort="0"></td><td class="cst"><button type="button" class="btn star" data-id="'+esc(d.id)+'" aria-pressed="false" aria-label="Ajouter à Mon corpus" style="min-height:32px;padding:0 9px">☆</button></td></tr>';
+    return '<tr class="art" id="row-'+esc(d.id)+'"><td data-sort="'+esc(d.date)+'" title="'+esc(fdate(d.date))+'">'+ndate(d.date)+'</td><td><a href="#index-critiques" class="ix-jump" data-tb="ix-crit" data-v="'+esc(d.author||'')+'" title="Voir dans l’index : '+esc(lb('author',1,1))+'">'+esc(d.author||'—')+'</a></td><td><div class="tcell"><a class="tl" href="#lecture-'+esc(d.id)+'" title="'+esc(d.title||'[Sans titre]')+'">'+esc(d.title||'[Sans titre]')+'</a></div></td><td><a href="#index-periodiques" class="ix-jump" data-tb="ix-per" data-v="'+esc(d.journal||'')+'" title="Voir dans l’index : '+esc(lb('venue',1,1))+'">'+esc(d.journal||'—')+'</a></td><td data-sort="" data-search=""></td><td class="occ pert" data-sort="0"></td><td class="occ" data-sort="0"></td><td class="cst"><button type="button" class="btn star" data-id="'+esc(d.id)+'" aria-pressed="false" aria-label="Ajouter à ma sélection" style="min-height:32px;padding:0 9px">☆</button></td></tr>';
   }).join('');
   document.querySelectorAll('#t-corpus .colf input').forEach(function(i){i.addEventListener('input',applyFilters)});
   document.querySelector('.fpanel').addEventListener('change',function(e){if(e.target.dataset.k)applyFilters()});
   $('f-search').addEventListener('submit',function(e){e.preventDefault();applyFilters()});
   $('mots').addEventListener('search',applyFilters);
   var lcT;$('mots').addEventListener('input',function(){clearTimeout(lcT);lcT=setTimeout(liveCount,120)});
-  document.querySelectorAll('.hist').forEach(function(h){h.addEventListener('click',function(e){var y=e.target.dataset&&e.target.dataset.y;if(!y)return;lo.value=y;hi.value=y;onSlide();location.hash='corpus'})});
   applyFilters();
   mcPaint();
   if(!msBuild())window.addEventListener('load',function(){if(!msBuild())console.warn('MiniSearch ou Snowball non chargé : recherche exacte utilisée.')});
@@ -946,9 +971,9 @@ function startApp(){
    ['ix-oeuvres','oeuvres','Aucune œuvre balisée <code>&lt;title&gt;</code> dans le corpus pour l\'instant.']].forEach(function(x){
     ixRows(x[0],ENT[x[1]].map(function(p){return [p.label,p]}),function(r){return '<td><a href="#corpus" class="ix-ent" data-k="'+x[1]+'" data-key="'+esc(r[1].key)+'">'+esc(r[1].label)+'</a></td><td>'+r[1].arts+'</td><td>'+r[1].occ+'</td>'},x[2]);
   });
-  ixRows('ix-crit',group('author'),function(r){return '<td><a href="#corpus" class="ix-go" data-col="1" data-v="'+esc(r[0])+'">'+esc(r[0])+'</a></td><td>'+r[1].length+'</td><td>'+uniqList(r[1],'journal').map(function(j){return '<em>'+esc(j)+'</em>'}).join(', ')+'</td>'},'Aucun critique renseigné <code>&lt;author&gt;</code> dans le corpus pour l\'instant.');
-  ixRows('ix-per',group('journal'),function(r){return '<td><a href="#corpus" class="ix-go" data-col="3" data-v="'+esc(r[0])+'"><em>'+esc(r[0])+'</em></a></td><td>'+r[1].length+'</td><td>'+esc(uniqList(r[1],'author').join(', '))+'</td>'},'Aucun périodique renseigné <code>&lt;title level="j"&gt;</code> dans le corpus pour l\'instant.');
-  ixRows('ix-pub',group('place'),function(r){return '<td><a href="#corpus" class="ix-place" data-v="'+esc(r[0])+'">'+esc(r[0])+'</a></td><td>'+r[1].length+'</td><td>'+uniqList(r[1],'journal').map(function(j){return '<em>'+esc(j)+'</em>'}).join(', ')+'</td>'},'Aucun lieu de publication renseigné <code>&lt;pubPlace&gt;</code> dans le corpus pour l\'instant.');
+  ixRows('ix-crit',group('author'),function(r){return '<td><a href="#corpus" class="ix-go" data-col="1" data-v="'+esc(r[0])+'">'+esc(r[0])+'</a></td><td>'+r[1].length+'</td><td>'+uniqList(r[1],'journal').map(function(j){return '<em>'+esc(j)+'</em>'}).join(', ')+'</td>'},'Aucun '+lb('author',0,1)+' renseigné <code>&lt;author&gt;</code> dans le corpus pour l\'instant.');
+  ixRows('ix-per',group('journal'),function(r){return '<td><a href="#corpus" class="ix-go" data-col="3" data-v="'+esc(r[0])+'"><em>'+esc(r[0])+'</em></a></td><td>'+r[1].length+'</td><td>'+esc(uniqList(r[1],'author').join(', '))+'</td>'},'Aucun '+lb('venue',0,1)+' renseigné <code>&lt;title level="j"&gt;</code> dans le corpus pour l\'instant.');
+  ixRows('ix-pub',group('place'),function(r){return '<td><a href="#corpus" class="ix-place" data-v="'+esc(r[0])+'">'+esc(r[0])+'</a></td><td>'+r[1].length+'</td><td>'+uniqList(r[1],'journal').map(function(j){return '<em>'+esc(j)+'</em>'}).join(', ')+'</td>'},'Aucun '+lb('place',0,1)+' renseigné <code>&lt;pubPlace&gt;</code> dans le corpus pour l\'instant.');
   document.addEventListener('click',function(e){var a=e.target.closest('.ix-place');if(!a)return;
     document.querySelectorAll('.fpanel input[data-k=place]').forEach(function(c){c.checked=c.value===a.dataset.v});applyFilters()});
   document.addEventListener('click',function(e){var a=e.target.closest('.ix-ent');if(!a)return;
@@ -965,32 +990,40 @@ function startApp(){
     document.querySelectorAll('#t-corpus .colf input').forEach(function(i){i.value=''});
     document.querySelectorAll('.fpanel input[data-k]:checked').forEach(function(c){c.checked=false});
     document.querySelector('#t-corpus .colf input[data-col="'+a.dataset.col+'"]').value=a.dataset.v;applyFilters()});
-  // Chronologie du corpus : articles regroupés par mois (ou par année si la période dépasse 5 ans)
+  // Chronologie du corpus : un carré par article, regroupés par mois ou par année ; période et « Centrer sur » réglables
   (function(){
-    var MOISL=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],MC3=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
-    var dated=DATA.filter(function(d){return /^\d{4}-\d{2}/.test(d.date)}).sort(function(a,b){return a.date<b.date?-1:1});
+    var MC3=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+    var all=DATA.filter(function(d){return /^\d{4}-\d{2}/.test(d.date)}).sort(function(a,b){return a.date<b.date?-1:1});
     var ax=$('tl-axis'),ticks=$('tl-ticks');
-    if(!dated.length){ax.parentNode.outerHTML='<div class="empty">Aucun article daté dans le corpus.</div>';$('tl-list').innerHTML='';return}
-    var y0=+dated[0].date.slice(0,4),m0=+dated[0].date.slice(5,7),y1=+dated[dated.length-1].date.slice(0,4),m1=+dated[dated.length-1].date.slice(5,7);
-    var months=(y1-y0)*12+(m1-m0)+1,byYear=months>60,buckets=[];
-    if(byYear){for(var y=y0;y<=y1;y++)buckets.push({key:''+y,label:''+y,items:[]})}
-    else{for(var i=0;i<months;i++){var yy=y0+Math.floor((m0-1+i)/12),mm=(m0-1+i)%12+1;buckets.push({key:yy+'-'+(mm<10?'0':'')+mm,label:MC3[mm-1]+' '+yy,y:yy,m:mm,items:[]})}}
-    var idx={};buckets.forEach(function(b,i){idx[b.key]=i});
-    dated.forEach(function(d){var k=byYear?d.date.slice(0,4):d.date.slice(0,7);buckets[idx[k]].items.push(d)});
-    var mx=Math.max.apply(null,buckets.map(function(b){return b.items.length}).concat([1])),sqH=Math.max(3,Math.min(10,Math.floor(200/mx)-2));
-    ax.innerHTML=buckets.map(function(b,i){return '<div class="col" data-i="'+i+'" title="'+b.label+' : '+b.items.length+' article'+(b.items.length>1?'s':'')+'" role="button" tabindex="0" aria-label="'+b.label+', '+b.items.length+' articles">'+b.items.map(function(d){return '<a class="sq" href="#lecture-'+esc(d.id)+'" style="flex-basis:'+sqH+'px;height:'+sqH+'px" title="'+esc(fdate(d.date)+' — '+(d.author||'Anonyme')+', « '+d.title+' », '+d.journal)+'"><span class="sr">'+esc(d.title)+'</span></a>'}).join('')+'</div>'}).join('');
-    var every=Math.max(1,Math.ceil(buckets.length/12));
-    ticks.innerHTML=buckets.map(function(b,i){var show=byYear?(i%every===0):(b.m===1||i===0||buckets.length<=30||i%every===0);return '<span>'+(show?(byYear?b.label:(b.m===1||i===0?b.label:MC3[b.m-1])):'')+'</span>'}).join('');
-    function list(items,title){
-      $('tl-sel').textContent=title;$('tl-all').hidden=title==='Tous les articles';
-      var g={};items.forEach(function(d){(g[d.date.slice(0,4)]=g[d.date.slice(0,4)]||[]).push(d)});var ys=Object.keys(g).sort();
-      $('tl-list').innerHTML=ys.map(function(y,k){return '<details class="tl-y"'+(ys.length<=2||k===0?' open':'')+'><summary>'+y+' <span class="ph">('+g[y].length+' article'+(g[y].length>1?'s':'')+')</span></summary><ul class="tl-list">'+g[y].map(function(d){return '<li>'+fdate(d.date)+' — '+esc(d.author||'Anonyme')+', <a href="#lecture-'+esc(d.id)+'">« '+esc(d.title)+' »</a>, <em>'+esc(d.journal)+'</em></li>'}).join('')+'</ul></details>'}).join('');
+    if(!all.length){ax.parentNode.outerHTML='<div class="empty">Aucun article daté dans le corpus.</div>';return}
+    var rg=rangeInit('ch');
+    var names={};all.forEach(function(d){if(d.author)names[lb('author')+' : '+d.author]=1;if(d.journal)names[lb('venue')+' : '+d.journal]=1});
+    $('ch-list').innerHTML=Object.keys(names).sort(function(a,b){return a.localeCompare(b,'fr')}).map(function(n){return '<option value="'+esc(n)+'">'}).join('');
+    function span(L){var a=L[0].date,b=L[L.length-1].date;return (+b.slice(0,4)-+a.slice(0,4))*12+(+b.slice(5,7)-+a.slice(5,7))+1}
+    $('ch-pas').value=span(all)>60?'y':'m';var pasAuto=$('ch-pas').value;
+    function build(){
+      var a=+$('ch-y0').value,b=+$('ch-y1').value;if(a>b){var t=a;a=b;b=t}
+      var fq=$('ch-q').value.trim(),fp=focusParse(fq),key=fp?fp.k:null,m=fp?[0,0,fp.v]:null;
+      var dated=all.filter(function(d){var y=+d.date.slice(0,4);return y>=a&&y<=b&&(!key||d[key]===m[2])});
+      $('ch-count').textContent=dated.length+' article'+(dated.length>1?'s':'');
+      if(!dated.length){ax.innerHTML='';ticks.innerHTML='';ax.insertAdjacentHTML('beforeend','<div class="empty" style="align-self:center;margin:auto">Aucun article daté pour ces réglages.</div>');return}
+      var byYear=$('ch-pas').value==='y',buckets=[];
+      var y0=+dated[0].date.slice(0,4),m0=+dated[0].date.slice(5,7),y1=+dated[dated.length-1].date.slice(0,4),m1=+dated[dated.length-1].date.slice(5,7);
+      if(byYear){for(var y=y0;y<=y1;y++)buckets.push({key:''+y,label:''+y,items:[]})}
+      else{var months=(y1-y0)*12+(m1-m0)+1;for(var i=0;i<months;i++){var yy=y0+Math.floor((m0-1+i)/12),mm=(m0-1+i)%12+1;buckets.push({key:yy+'-'+(mm<10?'0':'')+mm,label:MC3[mm-1]+' '+yy,y:yy,m:mm,items:[]})}}
+      var idx={};buckets.forEach(function(bk,i){idx[bk.key]=i});
+      dated.forEach(function(d){var k=byYear?d.date.slice(0,4):d.date.slice(0,7);buckets[idx[k]].items.push(d)});
+      var mx=Math.max.apply(null,buckets.map(function(bk){return bk.items.length}).concat([1])),sqH=Math.max(3,Math.min(10,Math.floor(200/mx)-2));
+      ax.innerHTML=buckets.map(function(bk,i){return '<div class="col" data-i="'+i+'" title="'+bk.label+' : '+bk.items.length+' article'+(bk.items.length>1?'s':'')+'" aria-label="'+bk.label+', '+bk.items.length+' articles">'+bk.items.map(function(d){return '<a class="sq" href="#lecture-'+esc(d.id)+'" style="flex-basis:'+sqH+'px;height:'+sqH+'px" title="'+esc(fdate(d.date)+' — '+(d.author||'Anonyme')+', « '+d.title+' », '+d.journal)+'"><span class="sr">'+esc(d.title)+'</span></a>'}).join('')+'</div>'}).join('');
+      var every=Math.max(1,Math.ceil(buckets.length/12));
+      ticks.innerHTML=buckets.map(function(bk,i){var show=byYear?(i%every===0):(bk.m===1||i===0||buckets.length<=30||i%every===0);return '<span>'+(show?(byYear?bk.label:(bk.m===1||i===0?bk.label:MC3[bk.m-1])):'')+'</span>'}).join('');
     }
-    function pick(col){var b=buckets[+col.dataset.i];ax.querySelectorAll('.col').forEach(function(c){c.classList.toggle('on',c===col)});list(b.items,byYear?'Articles de '+b.label:'Articles de '+MOISL[b.m-1]+' '+b.y)}
-    ax.addEventListener('click',function(e){if(e.target.closest('.sq'))return;var c=e.target.closest('.col');if(c)pick(c)});
-    ax.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('col')){e.preventDefault();pick(e.target)}});
-    $('tl-all').addEventListener('click',function(){ax.querySelectorAll('.col.on').forEach(function(c){c.classList.remove('on')});list(dated,'Tous les articles')});
-    list(dated,'Tous les articles');
+    ['ch-y0','ch-y1'].forEach(function(id){$(id).addEventListener('change',build)});
+    $('ch-pas').addEventListener('change',build);
+    $('ch-q').addEventListener('input',function(){var v=$('ch-q').value.trim();if(!v||names[v])build()});
+    $('ch-q').addEventListener('change',build);
+    $('ch-reset').addEventListener('click',function(){rg.reset();$('ch-pas').value=pasAuto;$('ch-q').value='';build()});
+    build();
   })();
   // Réseau critiques – périodiques : graphe dynamique (forces), nœuds déplaçables, avec filtres
   (function(){
@@ -999,14 +1032,14 @@ function startApp(){
     var NS='http://www.w3.org/2000/svg',W=1000,H=560,run=0;
     // Options des filtres
     var nfR=rangeInit('nf');
-    var names={};DATA.forEach(function(d){if(d.author)names['Critique : '+d.author]=1;if(d.journal)names['Périodique : '+d.journal]=1});
+    var names={};DATA.forEach(function(d){if(d.author)names[lb('author')+' : '+d.author]=1;if(d.journal)names[lb('venue')+' : '+d.journal]=1});
     $('nf-list').innerHTML=Object.keys(names).sort(function(a,b){return a.localeCompare(b,'fr')}).map(function(n){return '<option value="'+esc(n)+'">'}).join('');
     function isAnon(a){return /^anonyme$/i.test((a||'').trim())}
     function build(){
       var myRun=++run;
       var a=+$('nf-y0').value,b=+$('nf-y1').value;if(a>b){var t=a;a=b;b=t}
       var min=+$('nf-min').value,hideAnon=$('nf-anon').checked,fq=$('nf-q').value.trim(),focus=null;
-      var m=/^(Critique|Périodique) : (.+)$/.exec(fq);if(m)focus=(m[1]==='Critique'?'c:':'j:')+m[2];
+      var fp=focusParse(fq);if(fp)focus=fp.t+':'+fp.v;
       var arts=DATA.filter(function(d){var y=year(d);return d.author&&d.journal&&(!y||(y>=a&&y<=b))&&!(hideAnon&&isAnon(d.author))});
       var cnt={},pair={};
       arts.forEach(function(d){var c='c:'+d.author,j='j:'+d.journal;cnt[c]=(cnt[c]||0)+1;cnt[j]=(cnt[j]||0)+1;var k=c+'\u0001'+j;pair[k]=(pair[k]||0)+1});
@@ -1018,8 +1051,8 @@ function startApp(){
         p.forEach(function(id){if(!byId[id]){var n={id:id,label:id.slice(2),type:id[0],w:cnt[id]};byId[id]=n;nodes.push(n)}});
         links.push({s:byId[p[0]],t:byId[p[1]],w:pair[k]})});
       var nc=nodes.filter(function(n){return n.type==='c'}).length;
-      $('nf-count').textContent=nodes.length?nc+' critique'+(nc>1?'s':'')+' · '+(nodes.length-nc)+' périodique'+(nodes.length-nc>1?'s':'')+' · '+arts.filter(function(d){return byId['c:'+d.author]&&byId['j:'+d.journal]}).length+' articles':'';
-      if(!nodes.length){host.innerHTML='<div class="empty">Aucun critique ni périodique ne correspond à ces filtres.</div>';return}
+      $('nf-count').textContent=nodes.length?nc+' '+lb('author',nc>1,1)+' · '+(nodes.length-nc)+' '+lb('venue',nodes.length-nc>1,1)+' · '+arts.filter(function(d){return byId['c:'+d.author]&&byId['j:'+d.journal]}).length+' articles':'';
+      if(!nodes.length){host.innerHTML='<div class="empty">Aucun '+lb('author',0,1)+' ni '+lb('venue',0,1)+' ne correspond à ces filtres.</div>';return}
       nodes.forEach(function(n){n.lw=n.label.length*6.6+8});
       nodes.forEach(function(n,i){var ang=2*Math.PI*i/nodes.length;n.x=W/2+Math.cos(ang)*W*.3+(Math.random()-.5)*40;n.y=H/2+Math.sin(ang)*H*.3+(Math.random()-.5)*40;n.vx=0;n.vy=0;n.r=5+Math.sqrt(n.w)*3;n.nb=[]});
       if(focus&&byId[focus]){byId[focus].x=W/2;byId[focus].y=H/2}
@@ -1069,13 +1102,13 @@ function startApp(){
     $('nf-q').addEventListener('input',function(){var v=$('nf-q').value.trim();if(!v||names[v])later()});
     $('nf-q').addEventListener('change',build);
     $('nf-reset').addEventListener('click',function(){nfR.reset();$('nf-min').value='2';$('nf-anon').checked=true;$('nf-q').value='';build()});
-    window.netFocus=function(label,type){$('nf-q').value=(type==='c'?'Critique : ':'Périodique : ')+label;build()};
+    window.netFocus=function(label,type){$('nf-q').value=(type==='c'?lb('author'):lb('venue'))+' : '+label;build()};
     build();
   })();
   // Clusters : regroupement des articles par similarité lexicale (TF-IDF, k-means cosinus, projection ACP 2D), comme dans Risala et APAISE
   (function(){
-    var STOP=('a ai aie aient aies ait alors as au aucun aucune aupres auquel aura aurai auraient aurais aurait auras aurez auriez aurions aurons auront aussi autre autres aux auxquelles auxquels avaient avais avait avant avec avez aviez avions avoir avons ayant ayez ayons bien c ca car ce ceci cela celle celles celui cependant certes ces cet cette ceux chacun chaque chez ci comme comment d dans de des desquelles desquels deux devant doit donc dont du duquel durant elle elles en encore entre es est et etaient etais etait etant ete etes etiez etions etre eu eue eues eumes eurent eus eusse eussent eusses eussiez eussions eut eutes eux fois font fut fumes furent fus fusse fussent fusses fussiez fussions fut futes ici il ils j je jusqu jusque l la laquelle le lequel les lesquelles lesquels leur leurs lors lorsque lui m ma mais me meme memes mes moi moins mon n ne ni non nos notre nous on ont ou par parce pas peu peut plus plusieurs pour pourquoi qu quand que quel quelle quelles quels qui quoi s sa sans se sera serai seraient serais serait seras serez seriez serions serons seront ses si sien sienne sont sous soyez soyons suis sur t ta te tes toi ton tous tout toute toutes tres tu un une unes uns vos votre vous y aujourd hui fait faire dit dire etc meme deja ainsi apres tant toujours jamais rien ceux celle cet voila voici ete point peu mm monsieur madame mlle mme richepin jean son faut peut quelque quelques cela comme entre aussi autant tel telle celui trop fort bon trois chose hier quatre cinq beaucoup assez').split(' ');
-    var SW={};STOP.forEach(function(w){SW[w]=1});window.STOPFR=SW;
+    var STOP=('a ai aie aient aies ait alors as au aucun aucune aupres auquel aura aurai auraient aurais aurait auras aurez auriez aurions aurons auront aussi autre autres aux auxquelles auxquels avaient avais avait avant avec avez aviez avions avoir avons ayant ayez ayons bien c ca car ce ceci cela celle celles celui cependant certes ces cet cette ceux chacun chaque chez ci comme comment d dans de des desquelles desquels deux devant doit donc dont du duquel durant elle elles en encore entre es est et etaient etais etait etant ete etes etiez etions etre eu eue eues eumes eurent eus eusse eussent eusses eussiez eussions eut eutes eux fois font fut fumes furent fus fusse fussent fusses fussiez fussions fut futes ici il ils j je jusqu jusque l la laquelle le lequel les lesquelles lesquels leur leurs lors lorsque lui m ma mais me meme memes mes moi moins mon n ne ni non nos notre nous on ont ou par parce pas peu peut plus plusieurs pour pourquoi qu quand que quel quelle quelles quels qui quoi s sa sans se sera serai seraient serais serait seras serez seriez serions serons seront ses si sien sienne sont sous soyez soyons suis sur t ta te tes toi ton tous tout toute toutes tres tu un une unes uns vos votre vous y aujourd hui fait faire dit dire etc meme deja ainsi apres tant toujours jamais rien ceux celle cet voila voici ete point peu mm monsieur madame mlle mme son faut peut quelque quelques cela comme entre aussi autant tel telle celui trop fort bon trois chose hier quatre cinq beaucoup assez').split(' ');
+    var SW={};STOP.concat(P.stopwords||[]).forEach(function(w){SW[fold(w)]=1});window.STOPFR=SW; // mots grammaticaux + mots exclus propres au projet (project.json : stopwords)
     var PAL=['#1F4E79','#B07800','#2E7D32','#8E3B8E','#C0392B','#00838F','#6D4C41','#5C6BC0'];
     var done=false,NS='http://www.w3.org/2000/svg';
     function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
@@ -1199,13 +1232,6 @@ function startApp(){
     $('wc-n').addEventListener('input',function(){$('wc-nv').textContent=$('wc-n').value});
     window.wcInit=function(){if(done)return;done=true;later()};
   })();
-  // Le projet : chiffres du corpus et fichiers téléchargeables
-  (function(){
-    var ds=DATA.map(function(d){return d.date}).filter(Boolean).sort(),src={};DATA.forEach(function(d){if(d.source)src[d.source]=(src[d.source]||0)+1});
-    $('pe-corpus').innerHTML=DATA.length?DATA.length+' article'+(DATA.length>1?'s':'')+(ds.length?', publiés entre le '+fdate(ds[0])+' et le '+fdate(ds[ds.length-1]):'')+', dans '+uniq('journal').length+' périodique'+(uniq('journal').length>1?'s':'')+'.'+(Object.keys(src).length?' Source : '+Object.keys(src).map(function(k){return esc(k)+' ('+src[k]+')'}).join(', ')+'.':'')+' <span class="todo">Critères de sélection : à rédiger.</span>':'Aucun article chargé.';
-    var FILES=[];DATA.forEach(function(d){var f=d.file||d.id+'.xml';if(FILES.indexOf(f)<0)FILES.push(f)});FILES.sort();
-    $('dl-list').innerHTML=FILES.map(function(f){return '<li><a href="corpus/tei/'+encodeURIComponent(f)+'" download>'+esc(f)+'</a></li>'}).join('')+'<li><a href="corpus/liste.json" download>liste.json</a></li>';
-  })();
   // Barres A–Z : filtrent l'index par initiale ; lettres sans entrée grisées
   document.querySelectorAll('.alpha').forEach(function(el){
     var tb=$(el.dataset.tbody),rows=[].slice.call(tb.querySelectorAll('tr[data-k]')),has={};
@@ -1237,9 +1263,7 @@ function startApp(){
   });
 
   // Lecture : annotations, une case par valeur
-  var VALS=[['valorisation','Valorisation'],['devalorisation','Dévalorisation']];
   var tg=$('toggles'), art=$('article');
-  var COL={valorisation:'#C3E6B8',devalorisation:'#F6C9C0'};
   function paintSegs(){
     $('texte').querySelectorAll('.seg').forEach(function(e){
       var cs=(e.dataset.cats||'').split(' ').map(function(x){return x.split(':')[0]}).filter(function(c){return c&&!art.classList.contains('hide-'+c)});
@@ -1307,8 +1331,114 @@ function startApp(){
   }
   window.showArticle=showArticle;
 
+  // Accueil : tableau de bord en quatre rangées de trois blocs (chiffres tirés du corpus, rien de propre à un projet)
+  (function(){
+    var NF=new Intl.NumberFormat('fr-FR');function f(n){return NF.format(n)}
+    function k(id,v,sub,lbl){$(id).innerHTML=v;$(id+'-s').textContent=sub||'';if(lbl)$(id+'-l').textContent=lbl}
+    function pl(n,w,p){return f(n)+' '+(n>1?(p||w+'s'):w)}
+    var files={},anon=0,mots=0,cat={},catDocs={};
+    DATA.forEach(function(d){files[d.file||d.id]=1;if(/^anonyme$/i.test((d.author||'').trim()))anon++;
+      mots+=(d.text||'').split(/\s+/).filter(Boolean).length;
+      (d.annotations||[]).forEach(function(an){(an.ana||'').split(/\s+/).forEach(function(x){x=x.replace(/^#/,'');if(!x)return;cat[x]=(cat[x]||0)+1;(catDocs[x]=catDocs[x]||{})[d.id]=1})})});
+    function distinct(key){var o={};DATA.forEach(function(d){if(d[key])o[d[key]]=1});return Object.keys(o).length}
+    function docsWith(field){return DATA.filter(function(d){return (d[field]||[]).length}).length}
+    // Corpus
+    k('k-ans',YEARS.length?(YEARS[0][0]+(YEARS.length>1?'–'+YEARS[YEARS.length-1][0]:'')):'–',YEARS.length?pl(YEARS.length,'année')+' représentée'+(YEARS.length>1?'s':''):'aucune date lisible');
+    var nf=Object.keys(files).length;
+    k('k-doc',f(DATA.length),'issus de '+pl(nf,'fichier')+' TEI');
+    k('k-mots',f(mots),'dans le texte des documents');
+    // Métadonnées
+    k('k-crit',f(distinct('author')),anon?pl(anon,'document')+' anonyme'+(anon>1?'s':''):lb('author',1,1)+' distincts');
+    k('k-per',f(distinct('journal')),lb('venue',1,1)+' distincts');
+    var np=distinct('place');k('k-pub',f(np),np?'lieux distincts':'pas encore encodés');
+    // Entités
+    [['k-pers','pers','persons','encodées'],['k-lieux','lieux','places','encodés'],['k-oeuv','oeuvres','works','encodées']].forEach(function(e){
+      var n=ENT[e[1]].length,nd=docsWith(e[2]);k(e[0],f(n),n?'dans '+pl(nd,'document'):'pas encore '+e[3])});
+    // Catégories : les trois plus utilisées ; « … » dans les cases restantes
+    var LABC={};VALS.forEach(function(v){LABC[v[0]]=v[1]});
+    var K=Object.keys(cat).sort(function(a,b){return cat[b]-cat[a]}).slice(0,3);
+    [0,1,2].forEach(function(i){var c=K[i],id='k-cat'+(i+1);
+      if(c)k(id,f(cat[c]),pl(cat[c],'passage')+' dans '+pl(Object.keys(catDocs[c]).length,'document'),LABC[c]||(c.charAt(0).toUpperCase()+c.slice(1)));
+      else k(id,'…',i===0&&!K.length?'aucune annotation encodée':'','Catégorie')});
+  })();
+
+  // Entités : personnes, lieux ou œuvres les plus cités sur la période (citations ou documents)
+  (function(){
+    var F={pers:['persons','ix-pers','#index-personnes','personne'],lieux:['places','ix-lieux','#index-lieux','lieu'],oeuvres:['works','ix-oeuvres','#index-oeuvres','œuvre']};
+    rangeInit('en');
+    function build(){
+      var a=+$('en-y0').value,b=+$('en-y1').value;if(a>b){var t=a;a=b;b=t}
+      var f=F[$('en-type').value],docs=$('en-mode').value==='d',max=+$('en-n').value,m={},tc=0;
+      DATA.forEach(function(d){var y=year(d);if(y&&(y<a||y>b))return;(d[f[0]]||[]).forEach(function(p){var e=m[p.key]=m[p.key]||{label:p.label,c:0,d:0};e.c+=p.count;e.d++;tc+=p.count})});
+      var L=Object.keys(m).map(function(k){return m[k]}).sort(function(x,y){var vx=docs?x.d:x.c,vy=docs?y.d:y.c;return vy-vx||x.label.localeCompare(y.label,'fr')});
+      var n=L.length;$('en-count').textContent=n?n+' '+f[3]+(n>1?(f[3]==='lieu'?'x':'s'):'')+' · '+tc+' citation'+(tc>1?'s':''):'';
+      L=L.slice(0,max);var top=L.length?(docs?L[0].d:L[0].c):1;
+      $('en-bars').innerHTML=L.map(function(e){var v=docs?e.d:e.c;return '<div class="en-r"><a href="'+f[2]+'" class="ix-jump" data-tb="'+f[1]+'" data-v="'+esc(e.label)+'" title="'+esc(e.label)+'">'+esc(e.label)+'</a><i style="width:'+(v/top*100)+'%"></i><b>'+v+'</b></div>'}).join('');
+      $('en-note').hidden=!!(ENT.pers.length||ENT.lieux.length||ENT.oeuvres.length);
+    }
+    ['en-y0','en-y1','en-type','en-n','en-mode'].forEach(function(id){$(id).addEventListener('change',build)});
+    build();
+  })();
+
+  // Catégories : évolution des passages annotés par année, pour les catégories cochées (cinq plus fréquentes par défaut)
+  (function(){
+    var PALC=['#1F4E79','#B07800','#2E7D32','#8E3B8E','#C0392B','#00838F','#6D4C41','#5C6BC0'];
+    var LABC={};VALS.forEach(function(v){LABC[v[0]]=v[1]});
+    var tot={};DATA.forEach(function(d){(d.annotations||[]).forEach(function(an){(an.ana||'').split(/\s+/).forEach(function(x){x=x.replace(/^#/,'');if(x)tot[x]=(tot[x]||0)+1})})});
+    VALS.forEach(function(v){if(!(v[0] in tot))tot[v[0]]=0});
+    var CATS=Object.keys(tot).sort(function(a,b){return tot[b]-tot[a]||a.localeCompare(b)});
+    function lab(c){return LABC[c]||(c.charAt(0).toUpperCase()+c.slice(1))}
+    function col(c,i){return (COL[c]&&COL[c])||PALC[i%PALC.length]}
+    var colors={};CATS.forEach(function(c,i){colors[c]=COL[c]?darken(COL[c],.4):PALC[i%PALC.length]});
+    $('jg-list').innerHTML=CATS.map(function(c,i){return '<label class="fi"><input type="checkbox" value="'+esc(c)+'"'+(i<5?' checked':'')+'><i style="background:'+colors[c]+'"></i><span class="fn">'+esc(lab(c))+'</span><span class="fc">['+tot[c]+']</span></label>'}).join('')||'<span class="ph">Aucune catégorie.</span>';
+    $('jg-f').addEventListener('input',function(){var q=fold(this.value);$('jg-list').querySelectorAll('.fi').forEach(function(r){r.style.display=fold(r.textContent).indexOf(q)>-1?'':'none'})});
+    document.addEventListener('click',function(e){var dd=$('jg-dd');if(dd.open&&!dd.contains(e.target))dd.open=false});
+    rangeInit('jg');
+    var NS='http://www.w3.org/2000/svg';
+    function build(){
+      var a=+$('jg-y0').value,b=+$('jg-y1').value;if(a>b){var t=a;a=b;b=t}
+      var sel=[].map.call($('jg-list').querySelectorAll('input:checked'),function(x){return x.value});
+      $('jg-n').textContent='('+sel.length+')';
+      var pct=$('jg-mode').value==='p',years=[],per={},all={};
+      for(var y=a;y<=b;y++){years.push(y);per[y]={};all[y]=0}
+      var n=0;DATA.forEach(function(d){var y=year(d);if(!y||y<a||y>b)return;(d.annotations||[]).forEach(function(an){(an.ana||'').split(/\s+/).forEach(function(x){x=x.replace(/^#/,'');if(!x)return;all[y]++;per[y][x]=(per[y][x]||0)+1;if(sel.indexOf(x)>-1)n++})})});
+      $('jg-count').textContent=n+' passage'+(n>1?'s':'');
+      var host=$('jg-plot');host.innerHTML='';
+      var W=Math.round(host.clientWidth)||1000,H=Math.round(host.clientHeight)||420,ml=50,mr=16,mt=16,mb=34,pw=W-ml-mr,ph=H-mt-mb;
+      function v(y,c){var k=per[y][c]||0;return pct?(all[y]?k/all[y]*100:0):k}
+      var mx=pct?100:Math.max.apply(null,[4].concat(years.map(function(y){return Math.max.apply(null,[0].concat(sel.map(function(c){return v(y,c)})))})));
+      function X(i){return ml+(years.length>1?i/(years.length-1):.5)*pw}function Y(val){return mt+ph-val/mx*ph}
+      if(!pct)mx=Math.ceil(mx/4)*4;var g='';for(var k=0;k<=4;k++){var val=mx*k/4,yy=Y(val);g+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+yy+'" y2="'+yy+'" stroke="#E0E0E0"/><text x="'+(ml-8)+'" y="'+(yy+4)+'" text-anchor="end" font-size="12" fill="#555">'+(pct?Math.round(val)+' %':Math.round(val))+'</text>'}
+      var step=Math.max(1,Math.ceil(years.length/12));years.forEach(function(y,i){if(i%step===0||i===years.length-1)g+='<text x="'+X(i)+'" y="'+(H-10)+'" text-anchor="middle" font-size="12" fill="#555">'+y+'</text>'});
+      if(n)sel.forEach(function(c){g+='<polyline fill="none" stroke="'+colors[c]+'" stroke-width="2" points="'+years.map(function(y,i){return X(i).toFixed(1)+','+Y(v(y,c)).toFixed(1)}).join(' ')+'"/>'});
+      host.innerHTML='<svg viewBox="0 0 '+W+' '+H+'">'+g+'</svg>';
+      var leg=$('jg-leg');if(!leg){leg=document.createElement('div');leg.id='jg-leg';leg.className='jg-leg';host.after(leg)}
+      leg.innerHTML=sel.map(function(c){return '<span><i style="background:'+colors[c]+'"></i>'+esc(lab(c))+'</span>'}).join('');
+      $('jg-note').hidden=CATS.some(function(c){return tot[c]>0});
+    }
+    ['jg-y0','jg-y1','jg-mode'].forEach(function(id){$(id).addEventListener('change',build)});
+    $('jg-list').addEventListener('change',build);
+    window.jugBuild=build;build();
+  })();
+
+  // Carte du monde (vide tant qu'aucun <pubPlace> n'est encodé). Construite à la première ouverture de l'onglet.
+  (function(){
+    var map=null;
+    rangeInit('mp');
+    var js={};DATA.forEach(function(d){if(d.journal)js[d.journal]=1});
+    $('mp-list').innerHTML=Object.keys(js).sort(function(a,b){return a.localeCompare(b,'fr')}).map(function(n){return '<option value="'+esc(n)+'">'}).join('');
+    window.mapInit=function(){
+      if(map){setTimeout(function(){map.invalidateSize()},0);return}
+      if(!window.L){$('map').innerHTML='<div class="empty" style="margin:16px">La carte n\'a pas pu être chargée (connexion internet nécessaire).</div>';return}
+      map=L.map('map',{worldCopyJump:true,minZoom:2}).setView([35,10],2);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+      setTimeout(function(){map.invalidateSize()},0);
+    };
+  })();
+
+
   // Onglets
-  function selectTab(bar,b){bar.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected',x===b);var p=$(x.dataset.tab);if(p)p.classList.toggle('on',x===b)});if(b.dataset.tab==='s-clusters'&&window.clusterInit)clusterInit();if(b.dataset.tab==='s-wc'&&window.wcInit)wcInit()}
+  function selectTab(bar,b){bar.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected',x===b);var p=$(x.dataset.tab);if(p)p.classList.toggle('on',x===b)});if(b.dataset.tab==='s-clusters'&&window.clusterInit)clusterInit();if(b.dataset.tab==='s-wc'&&window.wcInit)wcInit();if(b.dataset.tab==='s-carte'&&window.mapInit)mapInit();if(b.dataset.tab==='s-jug'&&window.jugBuild)setTimeout(jugBuild,0)}
   document.querySelectorAll('.tabs').forEach(function(t){
     t.addEventListener('click',function(e){var b=e.target.closest('button[data-tab]');if(b)selectTab(t,b)});
   });
@@ -1316,7 +1446,7 @@ function startApp(){
   // Routage par ancre
   function route(){
     var id=(location.hash||'#accueil').slice(1), tab=null;
-    var ALIAS={chronologie:['visualisations','s-chronologie'],'viz-clusters':['visualisations','s-clusters'],'viz-nuage':['visualisations','s-wc'],'viz-reseau':['visualisations','s-reseau'],'viz-carte':['visualisations','s-carte'],'viz-jug':['visualisations','s-jug'],'viz-frise':['visualisations',''],'methode-edition':['apropos','s-edition'],'methode-annotation':['apropos','s-annotation'],'methode-tei':['apropos','s-tei']};
+    var ALIAS={chronologie:['visualisations','s-chronologie'],'viz-clusters':['visualisations','s-clusters'],'viz-nuage':['visualisations','s-wc'],'viz-reseau':['visualisations','s-reseau'],'viz-carte':['visualisations','s-carte'],'viz-entites':['visualisations','s-ent'],'viz-jug':['visualisations','s-jug'],'viz-frise':['visualisations',''],'methode-annotation':['apropos','s-annotation']};
     if(ALIAS[id]){tab=ALIAS[id][1];id=ALIAS[id][0]}
     var art=null,aq='';if(id==='lecture'&&DATA.length)art=DATA[0].id;if(id.indexOf('lecture-')===0){var parts=id.slice(8).split('~');art=decodeURIComponent(parts[0]);aq=parts[1]?decodeURIComponent(parts[1]):'';id='lecture'}
     var p=$('p-'+id)||$('p-accueil');
@@ -1328,7 +1458,7 @@ function startApp(){
     document.title=crumb+' — Ariane';
     document.querySelectorAll('.ixnav a').forEach(function(a){if(a.getAttribute('href')==='#'+p.id.slice(2))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
     if(art)showArticle(art,aq);
-    var tg=tab&&$(tab);if(tg&&tg.classList.contains('tabp')){var vb=$('viz-tabs').querySelector('[data-tab="'+tab+'"]');if(vb)selectTab($('viz-tabs'),vb);tg=null}
+    var tg=tab&&$(tab);if(tg&&tg.classList.contains('tabp')){var vb=document.querySelector('.tabs [data-tab="'+tab+'"]');if(vb)selectTab(vb.parentNode,vb);tg=null}
     if(!tg&&p.id==='p-visualisations'&&!tab)selectTab($('viz-tabs'),$('viz-tabs').querySelector('button'));
     if(tg)setTimeout(function(){window.scrollTo(0,tg.getBoundingClientRect().top+window.scrollY-90)},0);else window.scrollTo(0,0);
   }
@@ -1387,7 +1517,7 @@ function startApp(){
     aiStore('prov',prov);aiStore('model-'+prov,model);aiStore('key-'+prov,key);aiStore('len',String(maxTok));if(prov==='openai'||prov==='custom')aiStore('url-'+prov,url);
     if(prov==='custom'){aiStore('fmt-custom',fmt);aiStore('hdr-custom',$('ai-hdr').value.trim())}
     btn.disabled=true;status.textContent='TRAITEMENT… ('+arts.length+' articles envoyés)';resp.classList.remove('visible');
-    var system="Tu es un assistant spécialisé dans l'analyse de corpus de réception critique (presse et critique littéraire, 1876-1977) consacrés à Jean Richepin. Voici les articles sélectionnés ("+arts.length+" articles) :\n\n"+arts.join('\n')+"\n\nRéponds dans la langue de la question, de façon précise et structurée. Cite toujours les identifiants des articles (A1, A2…) quand tu t'y réfères. N'invente rien qui ne figure pas dans les articles."+(maxTok<=400?' Sois bref : 300 mots au plus.':maxTok<=1000?' Sois concis : 750 mots au plus.':'');
+    var system="Tu es un assistant spécialisé dans l'analyse de corpus textuels. Tu analyses le corpus présenté sur cette plateforme. Voici les articles sélectionnés ("+arts.length+" articles) :\n\n"+arts.join('\n')+"\n\nRéponds dans la langue de la question, de façon précise et structurée. Cite toujours les identifiants des articles (A1, A2…) quand tu t'y réfères. N'invente rien qui ne figure pas dans les articles."+(maxTok<=400?' Sois bref : 300 mots au plus.':maxTok<=1000?' Sois concis : 750 mots au plus.':'');
     try{
       var res,data,text;
       if(fmt==='anthropic'){
@@ -1424,7 +1554,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')document.que
 
 /* Changement de langue : on reste sur la page en cours */
 (function(){
-  var EN={'Exploration':'Exploration','Statistiques':'Statistics','Visualisations':'Visualisations','Index':'Index','Mon corpus':'My corpus','Le projet':'The project'};
+  var EN={'Exploration':'Exploration','Visualisations':'Visualisations','Index':'Index','À propos':'About'};
   var links=[].slice.call(document.querySelectorAll('nav.main>ul>li>a'));
   links.forEach(function(a){a.dataset.fr=a.textContent});
   function setLang(l){
@@ -1440,18 +1570,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')document.que
   if(saved==='en')setLang('en');
 })();
 
-/* Accueil : aligner la barre de recherche sur le bas du portrait (quelle que soit la hauteur de la légende) */
-(function(){
-  function align(){
-    var left=document.querySelector('.home-left'),fig=document.querySelector('.home-fig');if(!left||!fig)return;
-    var img=fig.querySelector('img,.dash');if(!img)return;
-    if(window.innerWidth<=900){left.style.paddingBottom='0';return}
-    left.style.paddingBottom=Math.max(0,Math.round(fig.getBoundingClientRect().bottom-img.getBoundingClientRect().bottom))+'px';
-  }
-  window.addEventListener('resize',align);window.addEventListener('hashchange',function(){setTimeout(align,0)});
-  window.addEventListener('load',align);setTimeout(align,0);
-  var im=document.querySelector('.home-fig img');if(im)im.addEventListener('load',align);
-})();
 
 /* ===== Chargement du corpus =====
    Source des données : les fichiers XML-TEI du dossier corpus/tei/,
@@ -1478,11 +1596,11 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')document.que
       }else if(n.localName==='title'){inner='<em class="ent ent-title">'+inner+'</em>'}
       else if(n.localName==='persName'||n.localName==='placeName'){inner='<span class="ent ent-'+n.localName+'">'+inner+'</span>'}
       else if((n.localName==='seg'||n.localName==='s')&&n.getAttribute('ana')){
-        var LAB={valorisation:'Valorisation',devalorisation:'Dévalorisation'};
+        var TX=window.TAXO||{};function LABF(a){return TX[a]||(a.charAt(0).toUpperCase()+a.slice(1))}
         var cnt={},order=[];(n.getAttribute('ana')||'').split(/\s+/).forEach(function(a){a=a.replace(/^#/,'');if(!a)return;if(!cnt[a]){cnt[a]=0;order.push(a)}cnt[a]++});
         if(order.length){
-          inner='<span class="seg" data-cats="'+esc(order.map(function(a){return a+':'+cnt[a]}).join(' '))+'" data-label="'+esc(order.map(function(a){return LAB[a]||a}).join(' '))+'">'+inner+
-            order.map(function(a){return '<sup class="sl a-'+esc(a)+'">'+esc((LAB[a]||a).toUpperCase())+(cnt[a]>1?' ×'+cnt[a]:'')+'</sup>'}).join('')+'</span>';
+          inner='<span class="seg" data-cats="'+esc(order.map(function(a){return a+':'+cnt[a]}).join(' '))+'" data-label="'+esc(order.map(LABF).join(' '))+'">'+inner+
+            order.map(function(a){return '<sup class="sl a-'+esc(a)+'">'+esc(LABF(a).toUpperCase())+(cnt[a]>1?' ×'+cnt[a]:'')+'</sup>'}).join('')+'</span>';
         }
       }
       out+=inner;
@@ -1539,6 +1657,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')document.que
   function parseTEI(file,xml){
     var doc=new DOMParser().parseFromString(xml,'application/xml');
     if(doc.querySelector('parsererror'))throw new Error('XML mal formé : '+file);
+    // Taxonomie des annotations (<category xml:id><catDesc>) : noms affichés des catégories
+    [].forEach.call(doc.getElementsByTagName('category'),function(c){var id=c.getAttribute('xml:id'),dsc=c.getElementsByTagName('catDesc')[0];if(id&&dsc&&txt(dsc))(window.TAXO=window.TAXO||{})[id]=txt(dsc)});
     var stem=file.replace(/\.xml$/i,''),body=first(doc,'text body'),arts=[];
     if(body)[].forEach.call(body.querySelectorAll('div'),function(dv){
       var h=[].filter.call(dv.children,function(c){return c.localName==='head'})[0];if(!h)return;
@@ -1595,7 +1715,16 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')document.que
     p.innerHTML='<strong>Le corpus n\'a pas pu être chargé.</strong> '+esc(msg)+' — Ouvrez le site par un serveur web : lancez <code>run.bat</code> (Windows) ou <code>run.sh</code> (Mac, Linux), ou consultez la version en ligne.';
     document.querySelector('main').prepend(p);
   }
-  fetch('corpus/liste.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('corpus/liste.json introuvable');return r.json()})
+  // project.json (facultatif) : en cas d'erreur de syntaxe, on indique la ligne fautive
+  function loadProjet(){
+    return fetch('project.json',{cache:'no-cache'}).then(function(r){return r.ok?r.text():''},function(){return ''}).then(function(t){
+      if(!t)return {};
+      try{return JSON.parse(t)}catch(e){var mm=/line (\d+)/.exec(e.message),pp=/position (\d+)/.exec(e.message),ln=mm?+mm[1]:pp?t.slice(0,+pp[1]).split('\n').length:null;
+        window.PROJET_ERR='Le fichier project.json contient une erreur'+(ln?' à la ligne '+ln:'')+' (guillemet ou virgule manquant ?). Les réglages par défaut sont utilisés.';return {}}
+    });
+  }
+  window.TAXO={};
+  loadProjet().then(function(p){window.PROJET=p;if(window.PROJET_ERR)setTimeout(function(){var q=document.createElement('p');q.className='legend';q.setAttribute('role','alert');q.textContent=window.PROJET_ERR;document.querySelector('main').prepend(q)},0);return fetch('corpus/liste.json',{cache:'no-cache'})}).then(function(r){if(!r.ok)throw new Error('corpus/liste.json introuvable');return r.json()})
     .then(function(list){return Promise.all(list.map(function(f){return fetch('corpus/tei/'+f,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('fichier introuvable : corpus/tei/'+f);return r.text()}).then(function(x){return parseTEI(f,x)})}))})
     .then(function(data){data=dedupe([].concat.apply([],data));data.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});window.CORPUS=data;startApp()})
     .catch(function(e){window.CORPUS=[];startApp();var m=e.message||String(e);fail(/fetch|NetworkError|Load failed/i.test(m)?'Le navigateur bloque la lecture des fichiers quand la page est ouverte directement depuis le disque.':m)});
