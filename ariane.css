@@ -368,6 +368,11 @@ main{min-height:calc(100vh - 240px)}
 /* Annotations automatiques (resp="#auto") : contour en pointillé */
 .ann-n.auto{outline:1px dashed #6A6A6A;outline-offset:-1px}
 .texte .seg.auto{border-bottom:1px dashed #6A6A6A}
+/* Lecture : « Passages annotés seulement » */
+.t-shrink{display:flex;gap:8px;align-items:center;font-size:14px;padding-bottom:12px;border-bottom:1px solid var(--line2)}
+.t-shrink:has(input:disabled){color:#9A9A9A;cursor:not-allowed}
+.texte .gap-h{display:none}
+.gapm{color:var(--muted)}
 /* Jauge de pertinence */
 #t-corpus td.pert{vertical-align:middle}
 .pg{display:inline-flex;align-items:flex-end;gap:2px;height:14px;vertical-align:middle}

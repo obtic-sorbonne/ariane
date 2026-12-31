@@ -124,12 +124,13 @@ var PAGE=`<header class="top">
       <div style="font-size:14px;color:var(--txt2)" id="l-sub"></div>
     </div>
     <div style="flex:1 1 200px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;justify-content:flex-end">
-      <button type="button" class="btn" id="l-tei">XML-TEI</button><button type="button" class="btn star-btn" id="l-star" aria-pressed="false">☆ Ma sélection</button>
+      <button type="button" class="btn" id="l-tei">XML-TEI</button><button type="button" class="btn star-btn" id="l-star" aria-pressed="false">☆ Ajouter à ma sélection</button>
     </div>
   </div>
   <div class="layout">
     <div class="lcol">
     <aside class="side box" aria-label="Annotations">
+      <label class="t-shrink"><input type="checkbox" id="t-shrink"> <span>Passages annotés seulement</span></label>
       <label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="t-all" checked aria-describedby="t-all-h"> <span id="t-all-h">Annotations</span></label>
       <div style="display:flex;flex-direction:column;gap:6px;font-size:14px;padding-left:4px" id="toggles"></div>
       <p class="ph" id="ann-auto" style="margin:0" hidden><strong>AUTO</strong> : annotation automatique, non relue.</p>
@@ -477,7 +478,7 @@ function startApp(){
   function mcPaint(){
     document.querySelectorAll('.star').forEach(function(b){var on=mcHas(b.dataset.id);b.textContent=on?'★':'☆';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Retirer de ma sélection':'Ajouter à ma sélection')});
     paintAll();
-    if(window.CUR_ID){var on=mcHas(CUR_ID);$('l-star').textContent=on?'★ Dans ma sélection':'☆ Ma sélection';$('l-star').setAttribute('aria-pressed',on)}
+    if(window.CUR_ID){var on=mcHas(CUR_ID);$('l-star').textContent=on?'★ Ajouté à ma sélection':'☆ Ajouter à ma sélection';$('l-star').setAttribute('aria-pressed',on)}
     if(window.applyFilters&&$('rows-corpus').children.length)applyFilters();
   }
   document.addEventListener('click',function(e){
@@ -917,7 +918,31 @@ function startApp(){
       if(cs.length===1){e.style.background=COL[cs[0]]||'#EEE';return}
       var st=100/cs.length;e.style.background='linear-gradient(to bottom,'+cs.map(function(c,i){return (COL[c]||'#EEE')+' '+(i*st)+'% '+((i+1)*st)+'%'}).join(',')+')';
     });
+    shrink();
   }
+  // « Passages annotés seulement » : replie tout ce qui n'est pas dans une annotation affichée ; « […] » marque les coupes
+  function shrink(){
+    var box=$('texte');box.querySelectorAll('.gapm').forEach(function(m){m.remove()});box.querySelectorAll('.gap-h').forEach(function(e){e.classList.remove('gap-h')});
+    function shown(e){return (e.dataset.cats||'').split(' ').some(function(x){var c=x.split(':')[0];return c&&!art.classList.contains('hide-'+c)})}
+    var segs=[].filter.call(box.querySelectorAll('.seg'),shown);
+    if(!$('t-shrink').checked||!segs.length)return;
+    function keeps(n){return segs.some(function(g){return n===g||n.contains(g)})}
+    function mark(p,ref){var m=document.createElement('span');m.className='gapm';m.textContent=' […] ';p.insertBefore(m,ref)}
+    var cut=false; // une coupe est en attente de sa marque
+    [].slice.call(box.children).forEach(function(b){
+      if(!keeps(b)){b.classList.add('gap-h');cut=true;return}
+      [].slice.call(b.childNodes).forEach(function(n){
+        if(!n.textContent.trim())return;
+        if(keeps(n)){if(cut)mark(b,n);cut=false;return}
+        if(n.nodeType===3){var w=document.createElement('span');b.replaceChild(w,n);w.appendChild(n);n=w}
+        n.classList.add('gap-h');cut=true;
+      });
+    });
+    if(cut)mark(segs[segs.length-1].closest('#texte > *'),null);
+  }
+  // Partie visible d'un bloc, pour que la recherche dans l'article ne compte pas le texte replié
+  function visPart(u){if(!u.closest('#texte')||!$('texte').querySelector('.gap-h'))return u;if(u.closest('.gap-h'))return document.createElement('p');var c=u.cloneNode(true);c.querySelectorAll('.gap-h').forEach(function(x){x.remove()});return c}
+  $('t-shrink').addEventListener('change',function(){if($('l-q').value.trim())filterArticle();else paintSegs()});
   window.paintSegs=paintSegs;
   $('t-all').addEventListener('change',function(){var on=this.checked;tg.querySelectorAll('input[data-c]').forEach(function(i){i.checked=on;art.classList.toggle('hide-'+i.dataset.c,!on)});paintSegs()});
   VALS.forEach(function(v){
@@ -953,7 +978,7 @@ function startApp(){
     });
     if(!fq){$('l-count').textContent='';return}
     var T=docTerms(q,CUR.id);
-    units.forEach(function(u){var ok=T?hasTerm(u,T):matches(u,fq);u.classList.toggle('is-hidden',!ok);if(ok){shown++;if(T)hlTerms(u,T);else hl(u,q)}});
+    units.forEach(function(u){var vp=visPart(u),ok=T?hasTerm(vp,T):matches(vp,fq);u.classList.toggle('is-hidden',!ok);if(ok){shown++;if(T)hlTerms(u,T);else hl(u,q)}});
     [].forEach.call($('texte').children,function(b){
       if(b.tagName==='H3')b.classList.add('is-hidden');
       if(b.tagName==='BLOCKQUOTE'&&!b.querySelector('.l:not(.is-hidden)'))b.classList.add('is-hidden');
@@ -969,9 +994,10 @@ function startApp(){
     $('l-sub').textContent='Source : '+(d.source||'non renseignée')+' · fichier '+(d.file||d.id+'.xml');
     $('l-q').value='';
     filterArticle();
-    if(q){var T=docTerms(q,d.id);if(T)hlTerms($('texte'),T);else hl($('texte'),q);var nm=$('texte').querySelectorAll('mark').length;$('l-count').textContent=nm?'« '+q+' » : '+nm+' occurrence'+(nm>1?'s':'')+' soulignée'+(nm>1?'s':'')+' dans le texte':'';var fm=$('texte').querySelector('mark');if(fm)setTimeout(function(){fm.scrollIntoView({block:'center'})},50)}
+    if(q){var T=docTerms(q,d.id);if(T)hlTerms($('texte'),T);else hl($('texte'),q);var ms=[].filter.call($('texte').querySelectorAll('mark'),function(m){return !m.closest('.gap-h')}),nm=ms.length;$('l-count').textContent=nm?'« '+q+' » : '+nm+' occurrence'+(nm>1?'s':'')+' soulignée'+(nm>1?'s':'')+' dans le texte':'';var fm=ms[0];if(fm)setTimeout(function(){fm.scrollIntoView({block:'center'})},50)}
     var tmp=document.createElement('div');tmp.innerHTML=d.html;
     tg.querySelectorAll('.cnt').forEach(function(c){var n=0;tmp.querySelectorAll('.seg').forEach(function(e){(e.dataset.cats||'').split(' ').forEach(function(x){var p=x.split(':');if(p[0]===c.dataset.v)n+=+(p[1]||1)})});c.textContent='('+n+')'});
+    $('t-shrink').disabled=!(d.annotations||[]).length;$('t-shrink').parentNode.title=$('t-shrink').disabled?'Aucune annotation dans cet article':'';
     $('ann-auto').hidden=!(d.annotations||[]).some(function(a){return a.auto});
     $('l-tei').onclick=function(){var b=new Blob([d.tei],{type:'application/xml'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=d.file||d.id+'.xml';document.body.appendChild(a);a.click();a.remove()};
     document.title=(d.title||'[Sans titre]')+' — Ariane';
