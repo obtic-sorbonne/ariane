@@ -2,6 +2,8 @@
 
 Interface web de lecture et d'exploration de corpus XML-TEI.
 
+Version décrite dans l'article soumis à Humanistica : v2.0.4.
+
 Nouvelle version d'Ariane, dispositif de fouille et de lecture synthétique de textes présenté en 2021, ici réécrit pour les corpus XML-TEI.
 
 L'interface est la même pour tous les projets. Ce qui change d'un projet à l'autre tient dans `project.json` et dans le corpus.
