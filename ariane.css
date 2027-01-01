@@ -373,6 +373,9 @@ main{min-height:calc(100vh - 240px)}
 .t-shrink:has(input:disabled){color:#9A9A9A;cursor:not-allowed}
 .texte .gap-h{display:none}
 .gapm{color:var(--muted)}
+/* Guide d'utilisation */
+.guide{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.guide ul{margin:0;padding-left:18px;font-size:14px;color:var(--txt2)}.guide li{margin:0 0 6px}
 /* Jauge de pertinence */
 #t-corpus td.pert{vertical-align:middle}
 .pg{display:inline-flex;align-items:flex-end;gap:2px;height:14px;vertical-align:middle}

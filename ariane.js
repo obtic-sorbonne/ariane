@@ -282,6 +282,41 @@ var PAGE=`<header class="top">
   </div>
   <div class="tabp" id="s-annotation" role="tabpanel">
   <div class="net-filters"><div class="vctl"></div></div>
+  <div class="grid guide">
+    <div class="box"><h3>Chercher</h3><ul>
+      <li>Dans <a href="#corpus">Exploration</a>, tapez un ou plusieurs mots, puis Entrée. Avec plusieurs mots, l'article doit les contenir tous.</li>
+      <li>La recherche porte sur le titre et le texte. Elle retrouve aussi les variantes d'un mot et tolère les petites fautes, par exemple celles de l'OCR.</li>
+      <li><strong>Pert.</strong> indique la pertinence, de une à cinq barres. <strong>Occ.</strong> donne le nombre d'occurrences dans le texte.</li>
+    </ul></div>
+    <div class="box"><h3>Filtrer et trier</h3><ul>
+      <li>À gauche, les filtres se combinent entre eux : période, <span data-lbl="author.pl.lc">auteurs</span>, <span data-lbl="venue.pl.lc">publications</span>, annotations, personnes, lieux et œuvres cités.</li>
+      <li>En haut du tableau, chaque champ filtre sa colonne et la flèche ↕ la trie.</li>
+      <li>« Réinitialiser » efface la recherche et tous les filtres.</li>
+    </ul></div>
+    <div class="box"><h3>Sélectionner et exporter</h3><ul>
+      <li>L'étoile ☆ d'une ligne ajoute l'article à votre sélection. Celle de l'en-tête n'affiche que cette sélection.</li>
+      <li>La sélection est enregistrée dans votre navigateur : elle ne vous suit pas sur un autre appareil.</li>
+      <li>« Exporter CSV » enregistre les articles affichés, avec leurs métadonnées et leur texte.</li>
+    </ul></div>
+    <div class="box"><h3>Lire un article</h3><ul>
+      <li>Les passages annotés sont colorés par catégorie. Les cases à gauche affichent ou masquent chaque catégorie.</li>
+      <li>« Passages annotés seulement » replie le reste du texte ; […] marque les coupes.</li>
+      <li>La mention <strong>AUTO</strong> signale une annotation automatique, non relue.</li>
+      <li>Le champ de recherche ne garde que les passages qui contiennent le mot. Le bouton « XML-TEI » télécharge le fichier source.</li>
+    </ul></div>
+    <div class="box"><h3>Visualiser</h3><ul>
+      <li>Les <a href="#visualisations">Visualisations</a> ont toutes un curseur de période. Le ⓘ à droite explique chacune d'elles.</li>
+      <li><strong>Chronologie</strong> et <strong>Clusters</strong> : un clic sur un carré ou un point ouvre l'article.</li>
+      <li><strong>Réseau</strong> et <strong>Entités</strong> : un clic sur un nom ouvre son entrée dans l'index.</li>
+      <li><strong>Nuage</strong> : un clic sur un mot le cherche dans Exploration.</li>
+      <li><strong>Carte</strong> : les lieux de publication. <strong>Catégories</strong> : l'évolution des annotations ; survolez le graphique pour lire les valeurs d'une année.</li>
+    </ul></div>
+    <div class="box"><h3>Parcourir l'index</h3><ul>
+      <li>L'<a href="#index-personnes">Index</a> liste les personnes, lieux et œuvres cités, puis les <span data-lbl="author.pl.lc">auteurs</span>, les <span data-lbl="venue.pl.lc">publications</span> et les <span data-lbl="place.pl.lc">lieux de publication</span>.</li>
+      <li>Les lettres A–Z filtrent la liste. Un clic sur un nom affiche les articles correspondants dans Exploration.</li>
+      <li>Un index ou une vue reste vide tant que l'information n'est pas encodée dans le corpus.</li>
+    </ul></div>
+  </div>
   </div>
 
 
